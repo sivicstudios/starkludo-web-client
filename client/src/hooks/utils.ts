@@ -35,15 +35,6 @@ export const BoardToPos = (arr: number[]) => {
   return newArr;
 };
 
-export const loadFromCache = async (url: string): Promise<Blob> => {
-  const cache = await caches.open('game-assets-cache-v1');
-  const response = await cache.match(url);
-  if (response) return response.blob();
-  const freshResponse = await fetch(url);
-  await cache.put(url, freshResponse.clone());
-  return freshResponse.blob();
-};
-
 export const PosToBoard = (arr: number[]) => {
   const newArr: number[] = arr?.map((val, i) => {
     const color: number = Math.floor(i / 4);
@@ -101,6 +92,79 @@ export const safePos: number[] = [
   1, 9, 14, 22, 27, 35, 40, 48, 1001, 1002, 1003, 1004, 1005, 2001, 2002, 2003,
   2004, 2005, 3001, 3002, 3003, 3004, 3005, 4001, 4002, 4003, 4004, 4005,
 ];
+
+export const animateCustomEase = (
+  duration: number,
+  /* eslint-disable  @typescript-eslint/no-explicit-any */
+  easing: any,
+  element: HTMLSpanElement,
+  /* eslint-disable  @typescript-eslint/no-explicit-any */
+  property: any,
+  currentValue: number,
+  toValue: number
+) => {
+  const d = duration,
+    ea = easing,
+    e = element,
+    // eslint-disable-next-line
+    p = property,
+    fromV = currentValue,
+    toV = toValue;
+  let lastStart: number | null = null;
+  const animate = function (timestamp: number) {
+    // check if this is a new animation
+    if (!lastStart) {
+      lastStart = timestamp;
+    }
+    // check still in animation range
+    if (timestamp - lastStart <= d) {
+      // do animation
+      e.style[property] = ea(timestamp - lastStart, 0, d, fromV, toV);
+      // call next frame
+      window.requestAnimationFrame(animate);
+    }
+  };
+  return animate;
+};
+
+const Utils: {
+  modulate: (
+    val: number,
+    fromMin: number,
+    fromMax: number,
+    toMin: number,
+    toMax: number
+  ) => number;
+} = {
+  modulate: (val, fromMin, fromMax, toMin, toMax) => {
+    return toMin + ((val - fromMin) / (fromMax - fromMin)) * (toMax - toMin);
+  },
+};
+
+export const flicker = (
+  progress: number,
+  durationLow: number,
+  durationHigh: number,
+  valLow: number,
+  valHigh: number
+) => {
+  // get normalized progress value from 0 - 1
+  const n = Utils.modulate(
+    progress,
+    durationLow,
+    durationHigh,
+    valLow,
+    valHigh
+  );
+  const upperCap = (Math.random() * 7) / 10;
+  if (Boolean(n) === !!n || n > upperCap) {
+    return n;
+  }
+  const result: number = Math.abs(
+    n * Math.sin((n - 0.13) * ((0.2 * Math.PI) / 0.4))
+  );
+  return result > 0 ? result : result * -1;
+};
 
 export const coloredBlocks: string[] = [
   "R1",

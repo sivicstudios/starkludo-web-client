@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 import React, { createContext, useState, useContext } from "react";
 
-export type PieceDesign = "default" | "king" | "box" | "circle" | 'red' | 'green' | 'orange' | 'blue';
+type PieceDesign = "default" | "king" | "box" | "circle";
 
 interface ColorContextType {
   design: PieceDesign;
