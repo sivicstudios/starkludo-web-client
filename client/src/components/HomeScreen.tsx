@@ -25,10 +25,20 @@ const HomeScreen: React.FC = () => {
             <span className="text-[140px] mb-12 ">StarkLudo</span>
           </p>
         </div>
-        <div className="max-w-[1250px] pb-16 flex justify-center items-center">
-          <img src={leftTie} alt="" className="h-[82px] ml-36" />
-          <ButtonCard onClick={() => navigate("/start")} text="Launchgame" />
-          <img src={rightTie} alt="" className="h-[82px] mr-44" />
+        <div className="w-screen pb-16 flex justify-center items-center">
+          <div className="flex-1 relative">
+            <img src={leftTie} alt="tie" className="w-full" />
+          </div>
+          <div className="flex absolute justify-center m-auto items-center">
+            <ButtonCard
+              onClick={() => navigate("/start")}
+              text="Launchgame"
+              className="relative left-[200px] top-28 transform -translate-x-1/2 -translate-y-1/2"
+            />
+          </div>
+          <div className="flex-1">
+            <img src={rightTie} alt="tie" className="w-full" />
+          </div>
         </div>
       </div>
     </div>

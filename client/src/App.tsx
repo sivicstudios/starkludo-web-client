@@ -26,6 +26,7 @@ import { ModalProvider } from "./context/modal-context";
 import TheGameScreen from "./components/TheGameScreen";
 import { Modal } from "./components/Modal";
 import CreateGame from "./components/CreateGame";
+import JoinInvite from "./components/JoinInvite";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -130,6 +131,7 @@ const App = () => {
                           {/* <Route path="/thestart" element={<TheGameScreen />} /> */}
                           <Route path="/thestart" element={<TheGameScreen />} />
                           <Route path="/createGame" element={<CreateGame />} />
+                          <Route path="/join" element={<JoinInvite />} />
 
                           <Route path="/account" element={<AccountScreen />} />
                           <Route path="/help" element={<HelpScreen />} />

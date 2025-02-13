@@ -33,7 +33,7 @@ const TheGameScreen = () => {
             text="CREATE GAME"
             onClick={() => navigate("/createGame")}
           />
-          <ButtonCard text="JOIN GAME" onClick={() => navigate("/toolbox")} />
+          <ButtonCard text="JOIN GAME" onClick={() => navigate("/join")} />
 
           <div className="relative">
             <ButtonCard

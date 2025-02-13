@@ -1,13 +1,14 @@
-import React from "react";
+import React, { Children } from "react";
 import backgroundImage from "../assets/images/button_box_two.svg";
 // import { ClipboardIcon } from "@heroicons/react/outline";
 
 interface CodeSnippetProps {
   text: string;
   className?: string;
+  children?: string;
 }
 
-const BrownBoard: React.FC<CodeSnippetProps> = ({ text }) => {
+const BrownBoard: React.FC<CodeSnippetProps> = ({ text, children }) => {
   // const copyToClipboard = () => {
   //   navigator.clipboard.writeText(text);
   // };
@@ -26,6 +27,7 @@ const BrownBoard: React.FC<CodeSnippetProps> = ({ text }) => {
           onClick={copyToClipboard}
         /> */}
       </span>
+      {children}
     </div>
   );
 };
