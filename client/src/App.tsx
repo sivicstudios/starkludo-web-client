@@ -13,10 +13,10 @@ import { ColorProvider } from "./context/color-context";
 import MobileResponsiveWarning from "./components/MobileResponsiveWarning";
 // import { SchemaType } from "./dojo/typescript/models.gen";
 // import { createDojoStore, SDK } from "@dojoengine/sdk";
-import toastBtn from "./assets/images/button-icon/close-btn-toast.svg"
+import toastBtn from "./assets/images/button-icon/close-btn-toast.svg";
 import GameLayout from "./components/GameLayout";
 import HomeScreen from "./components/HomeScreen";
-import StartGameScreen from "./components/StartGameScreen";
+import StartGameScreen2 from "./components/StartGameScreen2";
 import AccountScreen from "./components/AccountScreen";
 import LeaderboardScreen from "./components/LeaderboardScreen";
 import ToolboxScreen from "./components/ToolboxScreen";
@@ -25,13 +25,17 @@ import SettingsScreen from "./components/SettingsScreen";
 import { ModalProvider } from "./context/modal-context";
 import TheGameScreen from "./components/TheGameScreen";
 import { Modal } from "./components/Modal";
+import CreateGame from "./components/CreateGame";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
   const [activeWindow, setActiveWindow] = useState("");
   const [showMobileResponsiveWarning, setShowMobileResponsiveWarning] =
     useState(false);
-  const [isGameAssetsSet, setGameAssets] = useState({ status: false, bgURL: "" });
+  const [isGameAssetsSet, setGameAssets] = useState({
+    status: false,
+    bgURL: "",
+  });
   const [board, setBoard] = useState<BoardType>("classic");
   const [gameState, setGameState] = useState({});
   const [activeCategory, setActiveCategory] = useState("BOARD");
@@ -78,7 +82,8 @@ const App = () => {
     if (options.gameIsOngoing) {
       if (options.winners.length === options.playersLength - 1) {
         toast(
-          `The game has ended. Player ${chance[options.winners[0]]
+          `The game has ended. Player ${
+            chance[options.winners[0]]
           } is the winner`
         );
         setGameOptions({
@@ -99,7 +104,6 @@ const App = () => {
       window.removeEventListener("resize", trackScreenSize);
     };
   }, [options, setGameOptions]);
-
 
   return (
     <Router>
@@ -122,42 +126,35 @@ const App = () => {
                     <DiceProvider>
                       <GameLayout>
                         <Routes>
-                          <Route
-                            path="/"
-                            element={<HomeScreen />}
-                          />
-                          <Route
-                            path="/thestart"
-                            element={<TheGameScreen />}
-                          />
-                          <Route
-                            path="/account"
-                            element={<AccountScreen />}
-                          />
-                          <Route
-                            path="/help"
-                            element={<HelpScreen />}
-                          />
-                          <Route
-                            path="/toolbox"
-                            element={<ToolboxScreen />}
-                          />
+                          <Route path="/" element={<HomeScreen />} />
+                          {/* <Route path="/thestart" element={<TheGameScreen />} /> */}
+                          <Route path="/thestart" element={<TheGameScreen />} />
+                          <Route path="/createGame" element={<CreateGame />} />
+
+                          <Route path="/account" element={<AccountScreen />} />
+                          <Route path="/help" element={<HelpScreen />} />
+                          <Route path="/toolbox" element={<ToolboxScreen />} />
                           <Route
                             path="/leaderboard"
                             element={<LeaderboardScreen />}
                           />
-                          <Route path="/settings" element={<SettingsScreen />} />
                           <Route
-                            path="/start"
-                            element={<StartGameScreen />}
+                            path="/settings"
+                            element={<SettingsScreen />}
                           />
+                          <Route path="/start" element={<StartGameScreen2 />} />
                         </Routes>
                       </GameLayout>
                     </DiceProvider>
                   </ColorProvider>
                 </BoardContext.Provider>
               </GameContext.Provider>
-              <ToastContainer position="bottom-right" closeButton={<img src={toastBtn} className="w-4 h-4" alt="close-btn" />} />
+              <ToastContainer
+                position="bottom-right"
+                closeButton={
+                  <img src={toastBtn} className="w-4 h-4" alt="close-btn" />
+                }
+              />
             </StarknetProvider>
             <Modal />
           </ModalProvider>
