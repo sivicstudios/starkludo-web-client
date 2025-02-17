@@ -1,38 +1,35 @@
-/* eslint-disable @typescript-eslint/no-empty-interface */
-import React from 'react'
-import Button from './Button';
-import { useNavigate } from 'react-router-dom';
-import { Leaderboard } from './Leaderboard';
-import Nav from './Nav';
+import React from "react";
+import Board from "./Board";
 
-interface ComponentsProps { }
+import BrownButton from "./BrownButton";
+import LightButton from "./LightButton";
+import divider from "../assets/images/divider.svg";
+import PlayerTable from "./PlayersTable";
 
-const AccountScreen: React.FC<ComponentsProps> = () => {
-    const navigate = useNavigate();
-    return (
-        <div className="flex p-2 box-border w-screen h-screen justify-center relative">
-            <div className='box-border w-full pt-10 relative mx-auto max-w-screen-lg h-screen'>
-                <Nav />
-                <Leaderboard height={"45vh"} />
-                <div className='flex absolute justify-end w-full bottom-10'>
-                    <div className='flex gap-2'>
-                        <Button onClick={() => {
-                            navigate('/')
-                        }} label='Back' variant='secondary' />
-                        <Button
-                            onClick={() => {
-                                navigate('/settings')
-                            }} label='Settings' variant='secondary' />
-                        <Button label='Help'
-                            onClick={() => {
-                                navigate('/help')
-                            }}
-                            variant='secondary' />
-                    </div>
-                </div>
+const LeaderboardScreen = () => {
+  return (
+    <Board className="absolute inset-0 flex justify-center items-center h-screen">
+      <div className="h-screen flex flex-col justify-center ">
+        <h1 className="text-[#854D15] text-[18px] font-bold ">LEADERBOARD</h1>
+        <div className="flex gap-4 justify-center items-center">
+          <div className="pb-[260px] flex flex-col gap-5">
+            <BrownButton text="Weekly Top" className="text-[18px]" />
+            <LightButton text="Monthly Top" />
+          </div>
+          <div>
+            <img src={divider} alt="" className="h-[380px]" />
+          </div>
+          <div>
+            <PlayerTable />
+            <div className="mt-[180px] flex gap-5">
+              <BrownButton text="Friends" className="text-[18px]" />
+              <LightButton text="Global" />
             </div>
+          </div>
         </div>
-    );
-}
+      </div>
+    </Board>
+  );
+};
 
-export default AccountScreen;
+export default LeaderboardScreen;

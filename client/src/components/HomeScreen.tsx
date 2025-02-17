@@ -32,7 +32,7 @@ const HomeScreen: React.FC = () => {
           <div className="flex absolute justify-center m-auto items-center">
             <ButtonCard
               onClick={() => navigate("/start")}
-              text="Launchgame"
+              text="Launch game"
               className="relative left-[200px] top-28 transform -translate-x-1/2 -translate-y-1/2"
             />
           </div>
