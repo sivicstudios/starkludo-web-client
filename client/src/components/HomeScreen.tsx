@@ -46,4 +46,3 @@ const HomeScreen: React.FC = () => {
 };
 
 export default HomeScreen;
-// onClick={() => navigate("/start")}

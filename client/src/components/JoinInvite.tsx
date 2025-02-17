@@ -2,18 +2,18 @@ import React from "react";
 
 import GameBoard from "./GameBoard";
 import BrownBoard from "./BrownBoard";
-import ButtonCard from "./Button2";
 
 interface ButtonCardProps {
   text?: string;
   player1?: number;
   player2?: number;
   player3?: number;
+  onChange?: (e: string) => void;
   onClick?: () => void;
   showNumberBadges?: boolean;
 }
 
-const JoinInvite: React.FC<ButtonCardProps> = () => {
+const JoinInvite: React.FC<ButtonCardProps> = ({ onChange }) => {
   return (
     <GameBoard buttonText="JOIN">
       <div className="absolute top-[40%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex gap-2 flex-col justify-center items-center text-center">
@@ -26,6 +26,9 @@ const JoinInvite: React.FC<ButtonCardProps> = () => {
           <input
             className="absolute w-[170px] text-[#ead3b3] placeholder-[#ead3b3] m-auto pl-5 bg-[#854515] outline-none border-none h-[35px]"
             placeholder="Input room code"
+            onChange={(e) => {
+              onChange && onChange(e.target.value);
+            }}
           ></input>
         </div>
       </div>
