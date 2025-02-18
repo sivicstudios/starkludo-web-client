@@ -16,7 +16,7 @@ import MobileResponsiveWarning from "./components/MobileResponsiveWarning";
 import toastBtn from "./assets/images/button-icon/close-btn-toast.svg";
 import GameLayout from "./components/GameLayout";
 import HomeScreen from "./components/HomeScreen";
-import StartGameScreen2 from "./components/StartGameScreen2";
+import StartGameScreen from "./components/StartGameScreen";
 import AccountScreen from "./components/AccountScreen";
 import LeaderboardScreen from "./components/LeaderboardScreen";
 import ToolboxScreen from "./components/ToolboxScreen";
@@ -144,7 +144,7 @@ const App = () => {
                             path="/settings"
                             element={<SettingsScreen />}
                           />
-                          <Route path="/start" element={<StartGameScreen2 />} />
+                          <Route path="/start" element={<StartGameScreen />} />
                         </Routes>
                       </GameLayout>
                     </DiceProvider>

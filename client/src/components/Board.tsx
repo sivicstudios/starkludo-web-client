@@ -1,7 +1,8 @@
 import React from "react";
-import tree from "../assets/images/tree.svg";
-import board from "../assets/images/bigBoard.png";
-import innerBoard from "../assets/images/bigInnerBoard.png";
+
+import TreeSvg from "./TreeSvg";
+import BoardSvg from "./BoardSvg";
+import InnerBoardSvg from "./InnerBoardSvg";
 
 interface BoardProps {
   className?: string;
@@ -15,24 +16,16 @@ const Board: React.FC<BoardProps> = ({ className, children }) => {
     >
       <div className="relative w-full flex flex-col items-center">
         {/* Bottom Image */}
-        <img src={tree} alt="Bottom" className="w-full h-screen " />
+        <TreeSvg className="w-full h-screen" />
 
         {/* Middle Image (Board) */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <img
-            src={board}
-            alt="Middle"
-            className="max-w-[850px] max-h-[550px] h-auto"
-          />
+          <BoardSvg className="max-w-[850px] max-h-[550px] h-auto" />
         </div>
 
         {/* Top Image (Inner Board) */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <img
-            src={innerBoard}
-            alt="Top"
-            className="w-[900px] max-w-[700px] max-h-[600px] h-auto"
-          />
+          <InnerBoardSvg className="w-[900px] max-w-[700px] max-h-[600px] h-auto" />
 
           {/* Text Container (Centered on the inner board) */}
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full p-4 text-white text-center">

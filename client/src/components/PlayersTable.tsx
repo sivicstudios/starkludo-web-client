@@ -3,14 +3,14 @@ import { Players } from "./Players";
 
 const PlayerTable: React.FC = () => {
   return (
-    <div className=" mx-auto rounded-lg ">
-      <table className=" max-w-[600px] w-full text-left border-collapse">
+    <div className=" mx-auto rounded-lg overflow-auto max-h-[200px]">
+      <table className=" max-w-[600px] w-full text-left border-collapse ">
         <thead>
           <tr className="text-[#854d15]  text-[15px]  pr-1 uppercase">
             <th className="pb-2 pl-4 font-extralight">Players</th>
             <th className="pb-2 pl-4 font-extralight">Games Played</th>
             <th className="pb-2 pl-4 font-extralight">Time Spent</th>
-            <th className="pb-2 pl-4 font-extralight">Wins</th>
+            <th className="pb-2 pl-4 pr-4 font-extralight">Wins</th>
           </tr>
         </thead>
         <tbody>
