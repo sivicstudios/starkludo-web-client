@@ -1,38 +1,39 @@
 import React from "react";
 
-interface ButtonProps {
-  label: string;
-  wFull?: boolean;
-  active?: boolean;
-  variant: "primary" | "rounded" | "secondary";
-  icon?: React.ReactNode;
+import ButtonBg from "./svg/ButtonBg";
+import CenteredButtonBg from "./svg/CenteredButtonBg";
+
+interface ButtonCardProps {
+  text: string;
   onClick?: () => void;
+  className?: string;
 }
 
-const Button: React.FC<ButtonProps> = ({
-  label,
-  wFull = false,
-  variant,
-  icon,
+const ButtonCard: React.FC<ButtonCardProps> = ({
+  text,
   onClick,
-  active = false,
+  className,
 }) => {
-  const baseStyles = `${wFull ? "w-full" : "auto"} flex items-center justify-center font-bold text-center transition duration-300 ease-in-out focus:outline-none`;
-  const variants = {
-    primary: `${wFull ? "w-full" : "w-auto"} bg-brown-600 text-beige-100 px-6 py-3 rounded-lg border-[2px] border-brown-700 hover:bg-brown-700`,
-    rounded: `${wFull ? "w-full" : "w-auto"} bg-brown-600 text-beige-100 px-5 py-2 rounded-full border-[2px] border-brown-700 hover:bg-brown-700`,
-    secondary: `${wFull ? "w-full" : "w-auto"} ${active ? "bg-[#F0E7D7]" : "bg-beige-300"} text-brown-700 px-5 py-3 rounded-lg border-[2px] border-brown-400 shadow`,
-  };
-
   return (
     <button
-      className={`${baseStyles} shadow-game ${variants[variant]}`}
+      className={`${className} relative min-w-[280px] h-auto flex items-center justify-center m-auto`}
       onClick={onClick}
     >
-      {icon && <span className="mr-2">{icon}</span>}
-      {label}
+      {/* Background Image */}
+      <div className="relative w-full">
+        <ButtonBg />
+
+        {/* Overlay Image */}
+        <div className="absolute top-1/2 left-1/2 w-[260px] h-auto transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+          <CenteredButtonBg />
+
+          <span className="absolute text-[#854515] font-bold text-[24px] text-center w-[90%]">
+            {text}
+          </span>
+        </div>
+      </div>
     </button>
   );
 };
 
-export default Button;
+export default ButtonCard;

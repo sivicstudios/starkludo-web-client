@@ -5,9 +5,9 @@ import two from "../assets/images/circle_one.svg";
 import three from "../assets/images/circle_two.svg";
 import four from "../assets/images/circle_three.svg";
 import next from "../assets/images/arrow_icon.svg";
-import GameBoard from "./GameBoard";
+import CreateGameBoard from "./CreateGameBoard";
 
-interface ButtonCardProps {
+interface CreateGameProps {
   text?: string;
   player1?: number;
   player2?: number;
@@ -16,22 +16,31 @@ interface ButtonCardProps {
   showNumberBadges?: boolean;
 }
 
-const CreateGame: React.FC<ButtonCardProps> = () => {
+const CreateGame: React.FC<CreateGameProps> = ({
+  text,
+  player1,
+  player2,
+  player3,
+  onClick,
+  showNumberBadges,
+}) => {
   return (
-    <GameBoard>
-      <p className="text-[#854d15] mb-4 text-[16px] whitespace-nowrap font-bold">
-        NUMBER OF PLAYERS
-      </p>
-      <div className="flex space-x-1 justify-center pb-8 mb-6 items-center">
-        <NumberBadge image={two} number={2} />
-        <NumberBadge image={three} number={3} />
-        <NumberBadge image={four} number={4} />
+    <CreateGameBoard>
+      <div className=" w-full h-screen m-auto flex flex-col justify-center items-center">
+        <p className="text-[#854d15] mb-4 text-[16px] text-center whitespace-nowrap font-bold">
+          NUMBER OF PLAYERS
+        </p>
+        <div className="flex space-x-1 justify-center pb-8 mb-6 items-center">
+          <NumberBadge image={two} number={2} />
+          <NumberBadge image={three} number={3} />
+          <NumberBadge image={four} number={4} />
+        </div>
+        <div className="pb-14">
+          <BrownBoard text="ZKHOUICAV" />
+        </div>
+        <img src={next} alt="" className="" />
       </div>
-      <div className="pb-10">
-        <BrownBoard text="ZKHOUICAV" />
-      </div>
-      <img src={next} alt="" className="m-auto " />
-    </GameBoard>
+    </CreateGameBoard>
   );
 };
 

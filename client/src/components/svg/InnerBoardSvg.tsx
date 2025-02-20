@@ -2,10 +2,12 @@ import * as React from "react";
 
 interface InnerBoardProps {
   className: string;
+  style?: React.CSSProperties; // Add this line
 }
-const InnerBoardSvg: React.FC<InnerBoardProps> = ({ className }) => (
+const InnerBoardSvg: React.FC<InnerBoardProps> = ({ className, style }) => (
   <svg
     className={`${className}`}
+    style={style}
     width={1083}
     height={767}
     viewBox="0 0 1083 767"

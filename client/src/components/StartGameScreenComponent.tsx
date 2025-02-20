@@ -1,5 +1,5 @@
 import React from "react";
-import ButtonCard from "./Button2";
+import ButtonCard from "./Button";
 import { useNavigate } from "react-router-dom";
 import TreeSvg from "./TreeSvg";
 import LeafSvg from "./LeafSvg";

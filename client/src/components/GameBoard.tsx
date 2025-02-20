@@ -1,10 +1,11 @@
 import React from "react";
-import innerBoard from "../assets/images/innerBoard.svg";
-import board from "../assets/images/Board.svg";
-import wood from "../assets/images/tree.svg";
-import leaf from "../assets/images/leaf.svg";
+
 import close from "../assets/images/close_icon.svg";
-import ButtonCard from "./Button2";
+import ButtonCard from "./Button";
+import TreeSvg from "./TreeSvg";
+import LeafSvg from "./LeafSvg";
+import BoardSvg from "./svg/BoardSvg";
+import InnerBoardSvg from "./svg/InnerBoardSvg";
 
 interface GameBoardProps {
   children: React.ReactNode;
@@ -19,31 +20,23 @@ const GameBoard: React.FC<GameBoardProps> = ({
   buttonText = "START GAME", // Default text
 }) => {
   return (
-    <div className="w-full h-full flex justify-center items-center max-w-[622px] m-auto">
-      <div className="relative flex items-center justify-center m-auto">
-        <img src={wood} alt="" className="h-screen" />
+    <div className="w-full h-full flex justify-center items-center  m-auto">
+      <div className=" flex items-center justify-center m-auto">
+        <TreeSvg className="h-screen" />
         <div className="absolute top-[20px] min-w-[300px] w-[350px] h-auto flex items-center justify-center m-auto">
-          <img
-            src={leaf}
-            alt=""
-            className="absolute top-[-20px] w-20 h-20 left-[-15px] z-10"
-          />
+          <LeafSvg className="absolute top-[-20px] w-20 h-20 left-[-15px] z-10" />
           <img
             src={close}
             alt=""
             className="absolute top-[8px] w-7 h-7 right-10 z-10"
           />
 
-          <div className="relative w-full mb-[300px]">
-            <img src={board} alt="light background" className="w-full h-auto" />
+          <div className="relative w-full">
+            <BoardSvg className="w-full h-auto" />
 
-            <div className="absolute top-[260px] left-1/2 w-[280px] transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+            <div className="absolute top-[165px] left-1/2 w-[280px] transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
               <div className="relative w-full flex flex-col items-center justify-center">
-                <img
-                  src={innerBoard}
-                  alt="wooden bg"
-                  className="w-full h-full"
-                />
+                <InnerBoardSvg className="w-full h-full" />
                 <div className="absolute top-[50%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex gap-2 flex-col justify-center items-center text-center">
                   {children}
                 </div>

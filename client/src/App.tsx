@@ -27,6 +27,7 @@ import TheGameScreen from "./components/TheGameScreen";
 import { Modal } from "./components/Modal";
 import CreateGame from "./components/CreateGame";
 import JoinInvite from "./components/JoinInvite";
+import SelectDice from "./components/SelectDice";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -144,6 +145,7 @@ const App = () => {
                             path="/settings"
                             element={<SettingsScreen />}
                           />
+                          <Route path="/selectdice" element={<SelectDice />} />
                           <Route path="/start" element={<StartGameScreen />} />
                         </Routes>
                       </GameLayout>
