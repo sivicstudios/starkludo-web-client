@@ -20,30 +20,41 @@ const GameBoard: React.FC<GameBoardProps> = ({
   buttonText = "START GAME", // Default text
 }) => {
   return (
-    <div className="w-full h-full flex justify-center items-center  m-auto">
-      <div className=" flex items-center justify-center m-auto">
-        <TreeSvg className="h-screen" />
-        <div className="absolute top-[20px] min-w-[300px] w-[350px] h-auto flex items-center justify-center m-auto">
+    <div className="relative w-full h-screen flex justify-center items-center m-auto">
+      {/* TreeSvg should cover the full screen */}
+      <TreeSvg className="absolute w-full h-screen top-0 left-0" />
+
+      {/* Centered Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center mb-20">
+        <div className="relative min-w-[300px] w-[350px] h-auto flex items-center justify-center m-auto">
+          {/* LeafSvg on top-left */}
           <LeafSvg className="absolute top-[-20px] w-20 h-20 left-[-15px] z-10" />
+
+          {/* Close Button */}
           <img
             src={close}
-            alt=""
+            alt="close"
             className="absolute top-[8px] w-7 h-7 right-10 z-10"
           />
 
+          {/* Main Board Content */}
           <div className="relative w-full">
             <BoardSvg className="w-full h-auto" />
 
             <div className="absolute top-[165px] left-1/2 w-[280px] transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
               <div className="relative w-full flex flex-col items-center justify-center">
                 <InnerBoardSvg className="w-full h-full" />
+
+                {/* Children content (Centered) */}
                 <div className="absolute top-[50%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex gap-2 flex-col justify-center items-center text-center">
                   {children}
                 </div>
               </div>
+
+              {/* Button */}
               {button && (
                 <ButtonCard
-                  text={buttonText} // Use the prop to dynamically set text
+                  text={buttonText}
                   className="absolute top-[30px] right-[10px] left-[0px] w-[90px]"
                 />
               )}
