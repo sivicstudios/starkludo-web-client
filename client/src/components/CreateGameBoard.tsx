@@ -20,9 +20,9 @@ const CreateGameBoard: React.FC<GameBoardProps> = ({
   buttonText = "START GAME", // Default text
 }) => {
   return (
-    <div className="w-full h-full flex justify-center items-center  m-auto">
-      <div className=" flex items-center justify-center m-auto">
-        <TreeSvg className="h-screen" />
+    <div className=" w-full h-full flex justify-center items-center  m-auto">
+      <div className="  flex items-center justify-center m-auto">
+        <TreeSvg className="h-screen w-full" />
         <div className="absolute top-[20px] min-w-[300px] w-[350px] h-auto flex items-center justify-center m-auto">
           <LeafSvg className="absolute top-[-20px] w-20 h-20 left-[5px] z-10" />
           <img

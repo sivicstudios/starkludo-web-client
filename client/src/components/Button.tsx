@@ -27,7 +27,7 @@ const ButtonCard: React.FC<ButtonCardProps> = ({
         <div className="absolute top-1/2 left-1/2 w-[260px] h-auto transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
           <CenteredButtonBg />
 
-          <span className="absolute text-[#854515] font-bold text-[24px] text-center w-[90%]">
+          <span className="absolute text-[#854515] font-normal text-[24px] text-center w-[90%]">
             {text}
           </span>
         </div>

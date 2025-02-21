@@ -16,14 +16,7 @@ interface CreateGameProps {
   showNumberBadges?: boolean;
 }
 
-const CreateGame: React.FC<CreateGameProps> = ({
-  text,
-  player1,
-  player2,
-  player3,
-  onClick,
-  showNumberBadges,
-}) => {
+const CreateGame: React.FC<CreateGameProps> = () => {
   return (
     <CreateGameBoard>
       <div className=" w-full h-screen m-auto flex flex-col justify-center items-center">
