@@ -12,14 +12,20 @@ const StartGameScreenComponent: React.FC<StartGameScreenProps> = ({
   buttons,
 }) => {
   const navigate = useNavigate();
+
   return (
-    <div className="w-full h-full flex justify-center items-center max-w-[522px] m-auto">
-      <div className="relative flex items-center justify-center">
-        <TreeSvg className="h-screen" />
+    <div className="w-screen h-screen flex justify-center items-center">
+      <div className="relative w-full h-full flex items-center justify-center">
+        {/* Ensure TreeSvg fills the full screen */}
+        <TreeSvg className="absolute inset-0 w-full h-full object-cover" />
+
+        {/* Floating Leaf at the top */}
         <div className="absolute h-[100px] w-[100px]">
           <LeafSvg className="absolute top-[-290px] left-0" />
         </div>
-        <div className="absolute flex-col items-center justify-center gap-4">
+
+        {/* Buttons in the center */}
+        <div className="absolute flex flex-col items-center justify-center gap-2">
           {buttons.map((button, index) => (
             <div key={index} className="relative">
               <ButtonCard

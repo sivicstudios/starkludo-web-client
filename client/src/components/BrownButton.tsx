@@ -14,7 +14,7 @@ const BrownButton: React.FC<ImageButtonProps> = ({
 }) => {
   return (
     <div
-      className={`${className} w-[150px] h-[50px] flex items-center justify-center bg-no-repeat bg-contain bg-center text-[#ead3b3] font-normal text-lg`}
+      className={`${className} text-[18px] scale-y-[1] w-[150px] h-[50px] flex items-center justify-center bg-no-repeat bg-contain bg-center text-[#ead3b3] font-[2px] `}
       style={{ backgroundImage: `url(${brownButton})` }}
       onClick={onClick}
     >

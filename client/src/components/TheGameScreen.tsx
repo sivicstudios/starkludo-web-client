@@ -4,7 +4,7 @@ import PlayGameScreenComponent from "./PlayGameScreenComponent";
 const TheGameScreen = () => {
   return (
     <PlayGameScreenComponent
-      playButtonText="START"
+      playButtonText="PLAY"
       buttons={[
         { text: "QUICK MATCH", path: "/quickmatch" },
         { text: "CREATE GAME", path: "/createGame" },

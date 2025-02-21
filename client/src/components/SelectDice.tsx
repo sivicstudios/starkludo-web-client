@@ -13,10 +13,10 @@ const SelectDice = () => {
       className="absolute inset-0 flex justify-center items-center h-screen"
     >
       <div className="h-screen flex flex-col justify-center ">
-        <h1 className="text-[#854d15] text-[24px] font-bold ">Choose Dice</h1>
+        <h1 className="text-[#854d15] text-[24px] font-normal ">Choose Dice</h1>
         <div className="flex gap-4 justify-center px-20 items-center">
           <div className=" flex flex-col gap-5">
-            <BrownButton text="Classic Dice" className="text-[18px]" />
+            <BrownButton text="Classics Dice" className=" " />
             <LightButton text="Wooden Dice" />
             <LightButton text="Retro Dice" />
             <LightButton text="Unique Dice" />

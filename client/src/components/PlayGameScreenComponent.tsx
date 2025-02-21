@@ -17,13 +17,17 @@ const PlayGameScreenComponent: React.FC<GameScreenProps> = ({
   const navigate = useNavigate();
 
   return (
-    <div className="w-full h-full flex justify-center items-center max-w-[522px] m-auto">
-      <div className="relative flex items-center justify-center">
-        <TreeSvg className="h-screen" />
-        <div className="absolute top-[-10px] right-[-130px] flex items-center justify-center">
-          <PlayButton text={playButtonText} className={""} />
+    <div className="relative flex justify-center items-center w-screen h-screen m-auto">
+      <div className="relative flex items-center justify-center w-full h-full">
+        {/* Ensure TreeSvg fills the entire screen */}
+        <TreeSvg className="absolute inset-0 w-full h-full object-cover" />
+
+        {/* Center the Play button at the top of TreeSvg */}
+        <div className="absolute top-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+          <PlayButton text={playButtonText} className="absolute" />
         </div>
-        <div className="absolute flex-col items-center justify-center gap-4">
+
+        <div className="absolute flex flex-col items-center justify-center gap-4">
           {buttons.map((button, index) => (
             <div key={index} className="relative">
               <ButtonCard
