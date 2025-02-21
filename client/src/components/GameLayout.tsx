@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { BackgroundPlaceholder } from "../blur-placeholder";
 import { loadFromCache } from "../hooks/utils";
+import SquigglyBack from "./svg/SquigglyBack";
 
 interface ComponentsProps {
     children: React.ReactNode;
@@ -26,7 +27,7 @@ const GameLayout: React.FC<ComponentsProps> = ({ children }) => {
 
     return (
         <div
-            className="antialiased swap-font"
+            className="antialiased relative swap-font"
             style={{
                 fontFamily: "Rowdies",
                 backgroundImage: `url(${isGameAssetsSet.status ? isGameAssetsSet.bgURL : BackgroundPlaceholder})`,
@@ -39,6 +40,7 @@ const GameLayout: React.FC<ComponentsProps> = ({ children }) => {
                 height: "100vh",
             }}
         >
+            <SquigglyBack />
             {children}
         </div>
     );
