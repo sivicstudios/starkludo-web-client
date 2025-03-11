@@ -17,7 +17,7 @@ import toastBtn from "./assets/images/button-icon/close-btn-toast.svg";
 import GameLayout from "./components/GameLayout";
 import HomeScreen from "./components/HomeScreen";
 import StartGameScreen from "./components/StartGameScreen";
-import AccountScreen from "./components/AccountScreen";
+// import AccountScreen from "./components/AccountScreen";
 import LeaderboardScreen from "./components/LeaderboardScreen";
 import ToolboxScreen from "./components/ToolboxScreen";
 import HelpScreen from "./components/HelpScreen";
@@ -28,6 +28,9 @@ import { Modal } from "./components/Modal";
 import CreateGame from "./components/CreateGame";
 import JoinInvite from "./components/JoinInvite";
 import SelectDice from "./components/SelectDice";
+import AvatarSelector from "./components/AvatarSelector";
+import GemSelector from "./components/GemSelector";
+import Next from "./components/Next";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -134,7 +137,7 @@ const App = () => {
                           <Route path="/createGame" element={<CreateGame />} />
                           <Route path="/join" element={<JoinInvite />} />
 
-                          <Route path="/account" element={<AccountScreen />} />
+                          {/* <Route path="/account" element={<AccountScreen />} /> */}
                           <Route path="/help" element={<HelpScreen />} />
                           <Route path="/toolbox" element={<ToolboxScreen />} />
                           <Route
@@ -146,7 +149,16 @@ const App = () => {
                             element={<SettingsScreen />}
                           />
                           <Route path="/selectdice" element={<SelectDice />} />
+                          <Route
+                            path="/pieceSelector"
+                            element={<GemSelector />}
+                          />
                           <Route path="/start" element={<StartGameScreen />} />
+                          <Route path="/next" element={<Next />} />
+                          <Route
+                            path="/AVATARSELECTOR"
+                            element={<AvatarSelector />}
+                          />
                         </Routes>
                       </GameLayout>
                     </DiceProvider>

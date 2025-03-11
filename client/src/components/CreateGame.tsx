@@ -6,6 +6,7 @@ import three from "../assets/images/circle_two.svg";
 import four from "../assets/images/circle_three.svg";
 import next from "../assets/images/arrow_icon.svg";
 import CreateGameBoard from "./CreateGameBoard";
+import { useNavigate } from "react-router-dom";
 
 interface CreateGameProps {
   text?: string;
@@ -17,6 +18,7 @@ interface CreateGameProps {
 }
 
 const CreateGame: React.FC<CreateGameProps> = () => {
+  const navigate = useNavigate();
   return (
     <CreateGameBoard>
       <div className=" w-full h-screen m-auto flex flex-col justify-center items-center">
@@ -31,7 +33,7 @@ const CreateGame: React.FC<CreateGameProps> = () => {
         <div className="pb-14">
           <BrownBoard text="ZKHOUICAV" />
         </div>
-        <img src={next} alt="" className="" />
+        <img src={next} alt="" className="" onClick={() => navigate("/next")} />
       </div>
     </CreateGameBoard>
   );

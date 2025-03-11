@@ -25,7 +25,7 @@ const SelectDice = () => {
             <img src={divider} alt="" className="h-[300px] mt-6" />
           </div>
           <div className="flex-1">
-            <LightButton text="Select Dice" />
+            <LightButton text="Select Dice" className="m-auto" />
           </div>
         </div>
       </div>
