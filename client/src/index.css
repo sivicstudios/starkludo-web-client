@@ -10,6 +10,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.cls-1 {fill: #854D15; fill-rule: evenodd; } 
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;

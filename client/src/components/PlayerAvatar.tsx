@@ -1,77 +1,28 @@
-"use client"
+/* eslint-disable @typescript-eslint/no-empty-interface */
+import React from 'react'
 
-interface PlayerAvatarProps {
-    avatarSrc: string
-    playerNumber: number
-    isYourTurn?: boolean
-    gem?: string;
-    progress?: number
-    totalSteps?: number
-    className?: string
+interface ComponentsProps {
+    avatarSrc?: string
+    playerWhat?: string
+    color?: "red" | "yellow" | "green" | "blue"
 }
 
-export function PlayerAvatar({
-    avatarSrc,
-    playerNumber,
-    isYourTurn = false,
-    progress = 0,
-    gem,
-    totalSteps = 4,
-    className = ""
-}: PlayerAvatarProps) {
+const AvatarPlayer: React.FC<ComponentsProps> = ({
+    avatarSrc = '/game-assets/images/avatar-1.png',
+    playerWhat = "Player One",
+    color = 'blue'
+}) => {
     return (
-        <div className={`flex flex-col bg-black bg-opacity-50 p-2 rounded-sm items-center gap-3 ${className}`}>
-            {/* Avatar Image */}
-            <div className="relative">
-                <img
-                    src={avatarSrc || "/placeholder.svg"}
-                    alt={`Player ${playerNumber}`}
-                    width={60}
-                    className="object-contain"
-                />
+        <div className={`w-[150px] min-h-[180px] bg-[url('/game-assets/images/game-surface.svg')] bg-cover bg-center bg-no-repeat flex items-center flex-col p-3 h-fit`}>
+            <img src={avatarSrc} className='h-[80px]' />
+            <p className='uppercase font-normal text-md text-brown-700'>{playerWhat}</p>
+            <div className='flex items-center gap-2'>
+                <img className='w-6' src="/game-assets/images/dice-1.png" />
+                <p className='text-sm text-brown-700'>Your Turn</p>
             </div>
-
-            {/* Player Info */}
-            <div className="flex items-center gap-2">
-                <span className="text-white text-sm">
-                    Player {playerNumber}
-                </span>
-                <img
-                    src={gem}
-                    alt="Player gem"
-                    width={20}
-                    className="object-contain"
-                />
-            </div>
-
-            {/* Turn Indicator */}
-            {isYourTurn && (
-                <div className="flex items-center gap-3">
-                    <img
-                        src="/game-assets/images/dice-1.png"
-                        alt="Dice"
-                        width={20}
-                        className="object-contain"
-                    />
-                    <span className="text-white text-2xl font-bold">
-                        Your Turn
-                    </span>
-                </div>
-            )}
-
-            {/* Progress Indicator */}
-            <div className="border-2 border-white rounded-full p-2">
-                <div className="flex gap-2">
-                    {Array.from({ length: totalSteps }).map((_, index) => (
-                        <div
-                            key={index}
-                            className={`w-4 h-4 rounded-full transition-colors ${index < progress ? "bg-blue-500" : "bg-blue-900"
-                            }`}
-                        />
-                    ))}
-                </div>
-            </div>
+            <div className='flex gap-1'>{new Array(5).fill(0).map((_el, _index) => <img key={_index} className='w-4' src={`/game-assets/images/${color}-tile.svg`} />)}</div>
         </div>
-    )
+    );
 }
 
+export default AvatarPlayer;

@@ -28,6 +28,7 @@ import { Modal } from "./components/Modal";
 import CreateGame from "./components/CreateGame";
 import JoinInvite from "./components/JoinInvite";
 import SelectDice from "./components/SelectDice";
+import Ludo from "./components/Ludo";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -128,7 +129,9 @@ const App = () => {
                     <DiceProvider>
                       <GameLayout>
                         <Routes>
-                          <Route path="/" element={<HomeScreen />} />
+                          {/* <Route path="/" element={<HomeScreen />} /> */}
+                          {/* <Route path="/wegame" element={<Ludo />} /> */}
+                          <Route path="/" element={<Ludo />} />
                           {/* <Route path="/thestart" element={<TheGameScreen />} /> */}
                           <Route path="/thestart" element={<TheGameScreen />} />
                           <Route path="/createGame" element={<CreateGame />} />
