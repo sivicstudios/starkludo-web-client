@@ -129,9 +129,8 @@ const App = () => {
                     <DiceProvider>
                       <GameLayout>
                         <Routes>
-                          {/* <Route path="/" element={<HomeScreen />} /> */}
-                          {/* <Route path="/wegame" element={<Ludo />} /> */}
-                          <Route path="/" element={<Ludo />} />
+                          <Route path="/" element={<HomeScreen />} />
+                          <Route path="/wegame" element={<Ludo />} />
                           {/* <Route path="/thestart" element={<TheGameScreen />} /> */}
                           <Route path="/thestart" element={<TheGameScreen />} />
                           <Route path="/createGame" element={<CreateGame />} />
