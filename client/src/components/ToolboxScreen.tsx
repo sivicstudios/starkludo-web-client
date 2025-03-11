@@ -9,7 +9,7 @@ const ToolboxScreen = () => {
         { text: "SELECT BOARD", path: "/BoardSelector" },
         { text: "YOUR AVATAR", path: "/AVATARSELECTOR" },
         { text: "CHOOSE DICE", path: "/selectdice" },
-        { text: "CHOOSE PIECE", path: "/PIECESELECTOR" },
+        { text: "CHOOSE PIECE", path: "/pieceSelector" },
       ]}
     />
   );
