@@ -31,6 +31,7 @@ import SelectDice from "./components/SelectDice";
 import AvatarSelector from "./components/AvatarSelector";
 import GemSelector from "./components/GemSelector";
 import Next from "./components/Next";
+import Settings from "./components/Settings";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -144,10 +145,7 @@ const App = () => {
                             path="/leaderboard"
                             element={<LeaderboardScreen />}
                           />
-                          <Route
-                            path="/settings"
-                            element={<SettingsScreen />}
-                          />
+                          <Route path="/settings" element={<Settings />} />
                           <Route path="/selectdice" element={<SelectDice />} />
                           <Route
                             path="/pieceSelector"
