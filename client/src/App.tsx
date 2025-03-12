@@ -31,6 +31,7 @@ import Next from "./components/Next";
 import { SoundProvider } from "./context/sound-context";
 import QuickMatchScreen from "./components/QuickMatchScreen";
 import GameStartCountDown from "./components/CountDownGameStart";
+import Settings from "./components/Settings";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -79,10 +80,7 @@ const App = () => {
                             path="/leaderboard"
                             element={<LeaderboardScreen />}
                           />
-                          <Route
-                            path="/settings"
-                            element={<SettingsScreen />}
-                          />
+                          <Route path="/settings" element={<Settings />} />
                           <Route path="/selectdice" element={<SelectDice />} />
                           <Route
                             path="/pieceselection"
