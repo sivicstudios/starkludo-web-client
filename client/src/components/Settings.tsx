@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "../styles/Settings.scss";
-
+import horizontalLine from "../assets/images/horizontalLine.svg";
 import music_off from "../assets/images/settings/music-off.svg";
 import music_on from "../assets/images/settings/music-on.svg";
 import sound_off from "../assets/images/settings/sound-off.svg";
@@ -8,11 +8,14 @@ import sound_on from "../assets/images/settings/sound-on.svg";
 import { useNavigate } from "react-router-dom";
 
 import Board from "./Board";
+import LightButton from "./LightButton";
 
 const Settings: React.FC = () => {
   const [soundLevel, setSoundLevel] = useState(5);
   const [musicLevel, setMusicLevel] = useState(5);
-  const [difficultyLevel, setDifficultyLevel] = useState("beginner");
+
+  const [difficultyLevel, setDifficultyLevel] = useState("Beginner");
+  const levels = ["Beginner", "Experienced", "Professional"];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleSettingChange = (type: string, value: any) => {
     switch (type) {
@@ -52,7 +55,8 @@ const Settings: React.FC = () => {
         <div className="h-screen flex flex-col justify-center">
           <div className="settings-box absolute h-screen flex flex-col justify-center items-center top-[30px] left-[70px] overflow-y-auto">
             {/* Game Settings */}
-            <h1 className="ml-[120px] text-[#854d15] font-normal">SETTINGS</h1>
+            <h1 className="ml-[90px] text-[#854d15] font-normal">SETTINGS</h1>
+            <img src={horizontalLine} alt="" className="w-[500px] mt-3" />
             <div className="settings-game">
               <div className="settings-game-body">
                 {/* Sound Settings */}
@@ -104,25 +108,18 @@ const Settings: React.FC = () => {
                   <h3 className="settings-title flex items-start">
                     Difficulty
                   </h3>
-                  <div className="">
-                    {["beginner", "experienced", "professional"].map(
-                      (level) => (
-                        <button
-                          key={level}
-                          type="button"
-                          className={` ${
-                            difficultyLevel === level
-                              ? "settings-difficulty-select-btn-active"
-                              : ""
-                          }`}
-                          onClick={() =>
-                            handleSettingChange("difficulty", level)
-                          }
-                        >
-                          {level.charAt(0).toUpperCase() + level.slice(1)}
-                        </button>
-                      )
-                    )}
+                  <div className="flex space-x-2">
+                    {levels.map((level) => (
+                      <LightButton
+                        text={level}
+                        key={level}
+                        onClick={() => setDifficultyLevel(level)}
+                        className={`text-[16px] w-[150px] h-[50px] flex items-center justify-center 
+                        bg-no-repeat bg-contain bg-center text-[#854d15] font-extralight transition-all ${
+                          difficultyLevel === level ? "text-[#854d15]" : ""
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
