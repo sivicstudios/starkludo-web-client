@@ -5,13 +5,11 @@ import woodenBg from "../assets/images/slantwood.svg";
 interface ButtonCardProps {
   text: string;
   onClick?: () => void;
-  className: string;
 }
 
 const PlayButton: React.FC<ButtonCardProps> = ({
   text,
   onClick,
-  className,
 }) => {
   return (
     <button
@@ -30,7 +28,7 @@ const PlayButton: React.FC<ButtonCardProps> = ({
         <div className="absolute top-1/2 left-1/2 w-[280px] h-auto transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
           <img src={brownBg} alt="wooden bg" className="w-full h-[59px]" />
 
-          <span className="absolute text-[#Ead3b3] font-normal text-[15px] text-center w-[90%]">
+          <span className="absolute text-[#Ead3b3] font-normal transform rotate-6 text-[15px] text-center w-[90%]">
             {text}
           </span>
         </div>

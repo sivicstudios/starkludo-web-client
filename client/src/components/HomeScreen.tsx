@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import leftTie from "../assets/images/left-tie.svg";
 import rightTie from "../assets/images/right-tie.svg";
 import ButtonCard from "./Button";
+import { useSound } from "../context/sound-context";
 
 const HomeScreen: React.FC = () => {
+  const { playBackgroundMusic } = useSound();
   const [fontLoaded, setFontLoaded] = useState(false);
   const navigate = useNavigate();
   const loadFonts = async () => {
@@ -38,7 +40,10 @@ const HomeScreen: React.FC = () => {
           </div>
           <div className="flex absolute justify-center  items-center">
             <ButtonCard
-              onClick={() => navigate("/start")}
+              onClick={() => {
+                playBackgroundMusic();
+                navigate("/start")
+              }}
               text="Launch game"
               className="relative left-[140px] top-24 transform -translate-x-1/2 -translate-y-1/2"
             />

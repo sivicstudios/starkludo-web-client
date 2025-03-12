@@ -6,6 +6,7 @@ import TreeSvg from "./TreeSvg";
 import LeafSvg from "./LeafSvg";
 import CreateGameBoardSvg from "./svg/CreateGameBoardSvg";
 import CreateGameInnerBoardSvg from "./svg/CreateGameInnerBoardSvg";
+import { useNavigate } from "react-router-dom";
 
 interface GameBoardProps {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ const CreateGameBoard: React.FC<GameBoardProps> = ({
   button = true,
   buttonText = "START GAME", // Default text
 }) => {
+  const navigate = useNavigate()
   return (
     <div className="relative w-full h-screen flex justify-center items-center m-auto">
       {/* TreeSvg should fully cover the screen */}
@@ -33,8 +35,9 @@ const CreateGameBoard: React.FC<GameBoardProps> = ({
           {/* Close Button */}
           <img
             src={close}
+            onClick={() => { navigate(-1) }}
             alt="close"
-            className="absolute top-[8px] w-7 h-7 right-5 z-10"
+            className="cursor-pointer absolute top-[8px] w-7 h-7 right-5 z-10"
           />
 
           {/* Main Board Content */}
@@ -52,12 +55,16 @@ const CreateGameBoard: React.FC<GameBoardProps> = ({
               </div>
 
               {/* Button */}
-              {button && (
+              {button ? (
                 <ButtonCard
+                  onClick={() => navigate('/countdownstart')}
                   text={buttonText}
                   className="absolute top-[30px] right-[10px] left-[0px] w-[90px]"
                 />
-              )}
+              ) : (<ButtonCard
+                text={buttonText}
+                className="absolute invisible top-[30px] right-[10px] left-[0px] w-[90px]"
+              />)}
             </div>
           </div>
         </div>

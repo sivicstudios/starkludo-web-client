@@ -24,7 +24,7 @@ const JoinInvite: React.FC<ButtonCardProps> = ({ onChange }) => {
         <div className="relative pb-10 h-full w-full flex justify-center items-center">
           <BrownBoard text={""}></BrownBoard>
           <input
-            className="absolute  w-[170px] text-[#ead3b3] placeholder-[#ead3b3] m-auto pl-5 bg-[#854515] outline-none border-none h-[35px]"
+            className="absolute  w-[170px] text-[#EAD3B380] placeholder-[#ead3b3] m-auto pl-5 bg-[#854515] outline-none border-none h-[35px]"
             placeholder="Input room code"
             onChange={(e) => {
               onChange && onChange(e.target.value);

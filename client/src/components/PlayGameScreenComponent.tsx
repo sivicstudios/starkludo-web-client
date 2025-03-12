@@ -24,7 +24,9 @@ const PlayGameScreenComponent: React.FC<GameScreenProps> = ({
 
         {/* Center the Play button at the top of TreeSvg */}
         <div className="absolute top-6 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <PlayButton text={playButtonText} className="absolute" />
+          <PlayButton text={playButtonText} onClick={() => {
+            navigate('/quickmatch')
+          }} />
         </div>
 
         <div className="absolute flex flex-col items-center justify-center gap-4">

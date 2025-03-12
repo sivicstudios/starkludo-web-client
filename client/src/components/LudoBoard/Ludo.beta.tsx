@@ -7,11 +7,12 @@ import { HOME_POSITIONS, MOCK_POSITIONS } from "./constants";
 import type { BoardState, CurrentPosition } from "./types";
 import Dice from 'react-dice-roll';
 import { createPortal } from "react-dom";
+import { useSound } from "../../context/sound-context";
 
 export default function LudoBoard() {
+  const { playSoundEffect } = useSound();
   const [showCoordinates] = useState(false);
-  const [diceState1, setDiceState1] = useState(1);
-  const [diceState2, setDiceState2] = useState(1);
+  const [diceState, setDiceState] = useState(1);
   const [tappedPiece, setTappedPiece] = useState<string>("");
   const [cells, setCells] = useState<ReactElement[] | undefined>()
   const [boardState, setBoardState] = useState<BoardState>({
@@ -24,9 +25,10 @@ export default function LudoBoard() {
     return piece?.type == "home" ? (
       <img
         src={`/game-assets/images/${[piece.color]}-tile.svg`}
+        onClick={() => playSoundEffect('/game-assets/audio/seed_click_sound.wav')}
         key={piece.id}
         id={piece.id}
-        className={`absolute w-4 h-4 rounded-full ${piece.color} transform -translate-x-1/2 -translate-y-1/2 shadow-md transition-all duration-300`}
+        className={`absolute w-4 h-4 rounded-full ${piece.color} transform cursor-pointer -translate-x-1/2 -translate-y-1/2 shadow-md transition-all animate-[flicker_1.5s_infinite] duration-300`}
         style={{
           left: `${getPositionX(piece)}%`,
           top: `${getPositionY(piece)}%`,
@@ -35,9 +37,10 @@ export default function LudoBoard() {
     ) : (
       <img
         src={`/game-assets/images/${[piece.color]}-tile.svg`}
+        onClick={() => playSoundEffect('/game-assets/audio/seed_click_sound.wav')}
         key={piece.id}
         id={piece.id}
-        className={`w-[13px] h-[13px] ${piece.color} shadow-md`}
+        className={`w-[13px] cursor-pointer animate-[flicker_1.5s_infinite] h-[13px] ${piece.color} shadow-md`}
       />
     );
   };
@@ -59,15 +62,14 @@ export default function LudoBoard() {
   const parentRefs = useRef<{ [key: string]: HTMLElement | null }>({});
 
   useEffect(() => {
-    // Iterate through the positions to dynamically append children to their parents
     MOCK_POSITIONS.forEach(({ childId, parentId, type }) => {
-      if (type !== "home"){
+      if (type !== "home") {
         const parentElement = parentRefs.current[parentId as string]; // Get the parent element by ID
         if (parentElement) {
           const newChild = document.getElementById(childId as string);
           // @ts-ignore
           parentElement.appendChild(newChild);
-      }
+        }
       }
     });
   }, []);
@@ -76,13 +78,10 @@ export default function LudoBoard() {
     <>
       <div className="w-fit relative h-fit">
         {/* Dice */}
-        <button onClick={triggerDices} className="absolute top-[47%] flex gap-[2px] left-[44.1%] z-50">
-          <Dice ref={dice} onRoll={(value) => {
-            setDiceState1(value);
-          }} size={28} />
-          <Dice ref={dice} onRoll={(value) => {
-            setDiceState2(value);
-          }} size={28} />
+        <button onClick={triggerDices} className="absolute top-[46%] flex gap-[2px] left-[45.8%] z-50">
+          <Dice ref={dice} sound="/game-assets/audio/shaking-dice.mp3" onRoll={(value) => {
+            setDiceState(value);
+          }} size={40} />
         </button>
         {/* Top */}
         <div

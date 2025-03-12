@@ -9,7 +9,7 @@ const TheGameScreen = () => {
         { text: "QUICK MATCH", path: "/quickmatch" },
         { text: "CREATE GAME", path: "/createGame" },
         { text: "JOIN GAME", path: "/join" },
-        { text: "SINGLE PLAYER", path: "/singleplayer" },
+        { text: "SINGLE PLAYER", path: "/quickmatch" },
       ]}
     />
   );

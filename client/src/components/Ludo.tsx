@@ -1,8 +1,12 @@
-import React from 'react';
 import AvatarPlayer from './PlayerAvatar';
 import LudoBoard from './LudoBoard/Ludo.beta';
+import { useModal } from '../context/modal-context';
+import close from '../assets/images/Close.svg';
+import { useNavigate } from 'react-router-dom';
 
 const Ludo = () => {
+    const { showModal, hideModal } = useModal();
+    const navigate = useNavigate();
     return (
         <div className='w-screen h-screen flex justify-center items-center'>
             <div className='flex h-fit items-center mx-auto gap-2 relative'>
@@ -12,8 +16,42 @@ const Ludo = () => {
                 </div>
                 <div>
                     <div className='w-full flex justify-center relative'>
-                        <img src="/game-assets/images/pause-wood.svg" className="bottom-2 absolute" alt='Pause Button' />
-                        <div className={`bg-[url('/game-assets/images/timer-wooden-bg.svg')] bg-center bg-no-repeat flex justify-center z-50 items-center text-brown-700 font-bold min-w-[100px] h-[20px] p-4 bg-cover absolute uppercase`}>59 sec</div>
+                        <img src="/game-assets/images/pause-wood.svg" className="bottom-2 cursor-pointer absolute" onClick={() => showModal(
+                            <div className='inset-0 bg-gray-900/50 backdrop-blur-md flex justify-center items-center w-screen h-screen'>
+                                <div className='w-[500px] p-5 flex flex-col justify-center items-center h-fit bg-cover bg-[url("/game-assets/images/paper-surface-modal.png")] bg-center bg-no-repeat relative'>
+                                    <img onClick={hideModal} src={close} alt="close" className='absolute top-0 right-0 cursor-pointer' />
+                                    <p className="text-[#854d15] mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        PAUSE MENU
+                                    </p>
+                                    <img className="w-[80%] my-2 mb-10" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                    <p onClick={hideModal} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        RESUME GAME
+                                    </p>
+                                    <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                    <p onClick={() => navigate("/help")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        RULES & INSTRUCTIONS
+                                    </p>
+                                    <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                    <p onClick={() => navigate("/toolbox")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        TOOLBOX
+                                    </p>
+                                    <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                    <p onClick={() => navigate("/settings")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        SETTINGS
+                                    </p>
+                                    <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                    <p onClick={() => navigate("/thestart")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        EXIT TO MAIN MENU
+                                    </p>
+                                    <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                    <a href='https://t.me/+hnjQooODZOA2M2Rk' target='_blank' className="text-[#854d15] cursor-pointer no-underline mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                        REPORT AN ISSUE
+                                    </a>
+                                    <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
+                                </div>
+                            </div>
+                        )} alt='Pause Button' />
+                        {/* <div className={`bg-[url('/game-assets/images/timer-wooden-bg.svg')] bg-center bg-no-repeat flex justify-center z-50 items-center text-brown-700 font-bold min-w-[100px] h-[20px] p-4 bg-cover absolute uppercase`}>59 sec</div> */}
                     </div>
                     <div className={`bg-[url('/game-assets/images/ludo-board-wood.png')] z-10 bg-no-repeat bg-center w-fit h-fit p-5 bg-cover`}>
                         <LudoBoard />

@@ -1,8 +1,10 @@
 import React, { createContext, useContext, useEffect, useState, useRef } from "react";
 
 interface SoundContextType {
-    volume: number;
-    setVolume: (value: number) => void;
+    musicVolume: number;
+    setMusicVolume: (value: number) => void;
+    sfxVolume: number;
+    setSfxVolume: (value: number) => void;
     playBackgroundMusic: () => void;
     pauseBackgroundMusic: () => void;
     playSoundEffect: (src: string) => void;
@@ -19,20 +21,21 @@ export const useSound = () => {
 };
 
 export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [volume, setVolume] = useState(0.5); // Default volume 50%
+    const [musicVolume, setMusicVolume] = useState(0.5); // Default music volume 50%
+    const [sfxVolume, setSfxVolume] = useState(1.0); // Default sound effect volume 100%
     const backgroundAudioRef = useRef<HTMLAudioElement | null>(null);
 
     useEffect(() => {
-        backgroundAudioRef.current = new Audio("/sounds/background.mp3"); // Replace with actual path
+        backgroundAudioRef.current = new Audio("/game-assets/audio/bg-sound.wav"); // Replace with actual path
         backgroundAudioRef.current.loop = true;
-        backgroundAudioRef.current.volume = volume;
+        backgroundAudioRef.current.volume = musicVolume;
     }, []);
 
     useEffect(() => {
         if (backgroundAudioRef.current) {
-            backgroundAudioRef.current.volume = volume;
+            backgroundAudioRef.current.volume = musicVolume;
         }
-    }, [volume]);
+    }, [musicVolume]);
 
     const playBackgroundMusic = () => {
         backgroundAudioRef.current?.play().catch((error) => console.error("Error playing background music:", error));
@@ -44,12 +47,14 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const playSoundEffect = (src: string) => {
         const soundEffect = new Audio(src);
-        soundEffect.volume = volume;
+        soundEffect.volume = sfxVolume;
         soundEffect.play();
     };
 
     return (
-        <SoundContext.Provider value={{ volume, setVolume, playBackgroundMusic, pauseBackgroundMusic, playSoundEffect }}>
+        <SoundContext.Provider
+            value={{ musicVolume, setMusicVolume, sfxVolume, setSfxVolume, playBackgroundMusic, pauseBackgroundMusic, playSoundEffect }}
+        >
             {children}
         </SoundContext.Provider>
     );

@@ -1,6 +1,6 @@
-import React, { Children } from "react";
-import backgroundImage from "../assets/images/button_box_two.svg";
-// import { ClipboardIcon } from "@heroicons/react/outline";
+import React from "react";
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { toast } from "react-toastify";
 
 interface CodeSnippetProps {
   text: string;
@@ -8,26 +8,17 @@ interface CodeSnippetProps {
   children?: string;
 }
 
-const BrownBoard: React.FC<CodeSnippetProps> = ({ text, children }) => {
-  // const copyToClipboard = () => {
-  //   navigator.clipboard.writeText(text);
-  // };
+const BrownBoard: React.FC<CodeSnippetProps> = ({ text }) => {
 
   return (
-    <div className={`relative w-full  flex items-center justify-center`}>
-      <img
-        src={backgroundImage}
-        alt="Code snippet background"
-        className="h-full max-w-[180px]"
-      />
-      <span className="absolute text-[#EAD3B3] font-bold text-[24px] flex items-center space-x-2">
+    <div className={`relative w-[280px] p-4 px-10 gap-2 h-12 bg-[url('/game-assets/images/button_box_two.svg')] bg-center bg-no-repeat bg-contain flex items-center justify-center`}>
+      <span className="text-[#EAD3B3] font-bold text-[24px] flex items-center space-x-2">
         {text}
-        {/* <ClipboardIcon
-          className="w-5 h-5 cursor-pointer"
-          onClick={copyToClipboard}
-        /> */}
       </span>
-      {children}
+      <CopyToClipboard text={text}
+        onCopy={() => toast.success("Copied to clipboard!")}>
+        <img className="w-6 h-6 cursor-pointer" src="/game-assets/images/copy.svg" alt="copy" />
+      </CopyToClipboard>
     </div>
   );
 };

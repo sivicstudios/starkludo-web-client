@@ -1,13 +1,10 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { MemoryRouter as Router, Routes, Route } from "react-router-dom";
-import { GameContext } from "./context/game-context";
-import { chance } from "./hooks/utils";
-import { toast, ToastContainer } from "react-toastify";
+import { GameProvider } from "./context/game-context";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { OptionsProps } from "./types";
 import "./App.css";
 import { StarknetProvider } from "./starknet-provider";
-import { BoardContext, BoardType } from "./context/board-context";
 import { DiceProvider } from "./context/dice-context";
 import { ColorProvider } from "./context/color-context";
 import MobileResponsiveWarning from "./components/MobileResponsiveWarning";
@@ -17,7 +14,6 @@ import toastBtn from "./assets/images/button-icon/close-btn-toast.svg";
 import GameLayout from "./components/GameLayout";
 import HomeScreen from "./components/HomeScreen";
 import StartGameScreen from "./components/StartGameScreen";
-// import AccountScreen from "./components/AccountScreen";
 import LeaderboardScreen from "./components/LeaderboardScreen";
 import ToolboxScreen from "./components/ToolboxScreen";
 import HelpScreen from "./components/HelpScreen";
@@ -32,72 +28,16 @@ import Ludo from "./components/Ludo";
 import AvatarSelector from "./components/AvatarSelector";
 import GemSelector from "./components/GemSelector";
 import Next from "./components/Next";
+import { SoundProvider } from "./context/sound-context";
+import QuickMatchScreen from "./components/QuickMatchScreen";
+import GameStartCountDown from "./components/CountDownGameStart";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
-  const [activeWindow, setActiveWindow] = useState("");
   const [showMobileResponsiveWarning, setShowMobileResponsiveWarning] =
     useState(false);
-  const [isGameAssetsSet, setGameAssets] = useState({
-    status: false,
-    bgURL: "",
-  });
-  const [board, setBoard] = useState<BoardType>("classic");
-  const [gameState, setGameState] = useState({});
-  const [activeCategory, setActiveCategory] = useState("BOARD");
-  const [options, setOptions] = useState<OptionsProps>({
-    gameIsOngoing: false,
-    playersLength: 0,
-    diceFace: 0,
-    playerChance: 0,
-    hasThrownDice: false,
-    winners: [],
-    gameCondition: [],
-  });
-
-  const toggleActiveWindow = (window: string) => {
-    if (window === activeWindow) {
-      setActiveWindow("");
-      return;
-    }
-    setActiveWindow(window);
-  };
-
-  const toggleBoard = (newBoard: BoardType) => {
-    setBoard(newBoard);
-  };
-
-  const handleCategoryClick = (category: string) => {
-    setActiveCategory(category);
-  };
-
-  const setGameData = useCallback((game: object) => {
-    setGameState(game);
-  }, []);
-
-  const setGameOptions = useCallback((newOption: Partial<OptionsProps>) => {
-    setOptions((option) => {
-      return {
-        ...option,
-        ...newOption,
-      };
-    });
-  }, []);
 
   useEffect(() => {
-    if (options.gameIsOngoing) {
-      if (options.winners.length === options.playersLength - 1) {
-        toast(
-          `The game has ended. Player ${
-            chance[options.winners[0]]
-          } is the winner`
-        );
-        setGameOptions({
-          gameIsOngoing: false,
-        });
-      }
-    }
-
     const trackScreenSize = () => {
       setShowMobileResponsiveWarning(window.innerWidth < 845);
     };
@@ -109,7 +49,7 @@ const App = () => {
     return () => {
       window.removeEventListener("resize", trackScreenSize);
     };
-  }, [options, setGameOptions]);
+  }, []);
 
   return (
     <Router>
@@ -119,27 +59,20 @@ const App = () => {
         <>
           <ModalProvider>
             <StarknetProvider>
-              <GameContext.Provider
-                value={{
-                  gameState: gameState,
-                  setGameData: setGameData,
-                  options: options,
-                  setGameOptions: setGameOptions,
-                }}
-              >
-                <BoardContext.Provider value={{ board, toggleBoard }}>
-                  <ColorProvider>
-                    <DiceProvider>
+              <GameProvider>
+                <ColorProvider>
+                  <DiceProvider>
+                    <SoundProvider>
                       <GameLayout>
                         <Routes>
-                          <Route path="/" element={<HomeScreen />} />
+                          <Route path="/" element={<Ludo />} />
+                          <Route path="/countdownstart" element={<GameStartCountDown />} />
                           <Route path="/wegame" element={<Ludo />} />
-                          {/* <Route path="/thestart" element={<TheGameScreen />} /> */}
+                          {/* <Route path="/" element={<HomeScreen />} /> */}
+                          <Route path="/quickmatch" element={<QuickMatchScreen />} />
                           <Route path="/thestart" element={<TheGameScreen />} />
                           <Route path="/createGame" element={<CreateGame />} />
                           <Route path="/join" element={<JoinInvite />} />
-
-                          {/* <Route path="/account" element={<AccountScreen />} /> */}
                           <Route path="/help" element={<HelpScreen />} />
                           <Route path="/toolbox" element={<ToolboxScreen />} />
                           <Route
@@ -152,21 +85,21 @@ const App = () => {
                           />
                           <Route path="/selectdice" element={<SelectDice />} />
                           <Route
-                            path="/pieceSelector"
+                            path="/pieceselection"
                             element={<GemSelector />}
                           />
                           <Route path="/start" element={<StartGameScreen />} />
                           <Route path="/next" element={<Next />} />
                           <Route
-                            path="/AVATARSELECTOR"
+                            path="/avatarselection"
                             element={<AvatarSelector />}
                           />
                         </Routes>
                       </GameLayout>
-                    </DiceProvider>
-                  </ColorProvider>
-                </BoardContext.Provider>
-              </GameContext.Provider>
+                    </SoundProvider>
+                  </DiceProvider>
+                </ColorProvider>
+              </GameProvider>
               <ToastContainer
                 position="bottom-right"
                 closeButton={
