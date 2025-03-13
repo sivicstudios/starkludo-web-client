@@ -91,7 +91,7 @@ const BoardSelector = () => {
                         <img src={divider} alt="" className="h-[300px] mt-6" />
                     </div>
                     <div className="flex-1 justify-center mt-10 ml-10 items-center m-auto">
-                        <div className="grid grid-cols-2 gap-14 place-items-center justify-center mb-2">
+                        <div className="mb-2">
                         <img className="w-[300px]" src={board} alt="board" />  
                         </div>
                         <LightButton
