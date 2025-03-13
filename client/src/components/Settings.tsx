@@ -8,6 +8,7 @@ import sound_on from "../assets/images/settings/sound-on.svg";
 import { useNavigate } from "react-router-dom";
 
 import Board from "./Board";
+import { useSound } from "../context/sound-context";
 
 const Settings: React.FC = () => {
   const [soundLevel, setSoundLevel] = useState(5);
@@ -46,6 +47,7 @@ const Settings: React.FC = () => {
       ></button>
     ));
   const navigate = useNavigate();
+  const { setMusicVolume, setSfxVolume } = useSound()
   return (
     <div>
       <Board>
@@ -62,7 +64,10 @@ const Settings: React.FC = () => {
                     <img
                       src={sound_off}
                       alt="Sound Off"
-                      onClick={() => handleSettingChange("sound", -1)}
+                      onClick={() => {
+                        setMusicVolume(0);
+                        handleSettingChange("sound", -1);
+                      }}
                     />
                     {renderLevelButtons(
                       "sound",
@@ -72,7 +77,10 @@ const Settings: React.FC = () => {
                     <img
                       src={sound_on}
                       alt="Sound On"
-                      onClick={() => handleSettingChange("sound", 9)}
+                      onClick={() => {
+                        setMusicVolume(1.0)
+                        handleSettingChange("sound", 9)
+                      }}
                     />
                   </div>
                 </div>
@@ -100,7 +108,7 @@ const Settings: React.FC = () => {
                 </div>
 
                 {/* Difficulty Settings */}
-                <div className="settings-difficulty">
+                {/* <div className="settings-difficulty">
                   <h3 className="settings-title flex items-start">
                     Difficulty
                   </h3>
@@ -124,7 +132,7 @@ const Settings: React.FC = () => {
                       )
                     )}
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

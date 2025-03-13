@@ -17,7 +17,7 @@ import StartGameScreen from "./components/StartGameScreen";
 import LeaderboardScreen from "./components/LeaderboardScreen";
 import ToolboxScreen from "./components/ToolboxScreen";
 import HelpScreen from "./components/HelpScreen";
-import SettingsScreen from "./components/SettingsScreen";
+// import SettingsScreen from "./components/SettingsScreen";
 import { ModalProvider } from "./context/modal-context";
 import TheGameScreen from "./components/TheGameScreen";
 import { Modal } from "./components/Modal";
@@ -66,10 +66,11 @@ const App = () => {
                     <SoundProvider>
                       <GameLayout>
                         <Routes>
-                          <Route path="/" element={<Ludo />} />
+                          <Route path="/" element={<HomeScreen />} />
+                          {/* <Route path="/" element={<Settings />} /> */}
+                          <Route path="/settings" element={<Settings />} />
                           <Route path="/countdownstart" element={<GameStartCountDown />} />
                           <Route path="/wegame" element={<Ludo />} />
-                          {/* <Route path="/" element={<HomeScreen />} /> */}
                           <Route path="/quickmatch" element={<QuickMatchScreen />} />
                           <Route path="/thestart" element={<TheGameScreen />} />
                           <Route path="/createGame" element={<CreateGame />} />
@@ -80,7 +81,6 @@ const App = () => {
                             path="/leaderboard"
                             element={<LeaderboardScreen />}
                           />
-                          <Route path="/settings" element={<Settings />} />
                           <Route path="/selectdice" element={<SelectDice />} />
                           <Route
                             path="/pieceselection"
