@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 import React, { useState } from "react";
 import "../styles/Settings.scss";
 import horizontalLine from "../assets/images/horizontalLine.svg";
@@ -5,8 +6,6 @@ import music_off from "../assets/images/settings/music-off.svg";
 import music_on from "../assets/images/settings/music-on.svg";
 import sound_off from "../assets/images/settings/sound-off.svg";
 import sound_on from "../assets/images/settings/sound-on.svg";
-import { useNavigate } from "react-router-dom";
-
 import Board from "./Board";
 import { useSound } from "../context/sound-context";
 import LightButton from "./LightButton";
@@ -17,7 +16,6 @@ const Settings: React.FC = () => {
 
   const [difficultyLevel, setDifficultyLevel] = useState("Beginner");
   const levels = ["Beginner", "Experienced", "Professional"];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleSettingChange = (type: string, value: any) => {
     switch (type) {
       case "sound":
@@ -43,13 +41,18 @@ const Settings: React.FC = () => {
       <button
         key={`${type}-${index}`}
         type="button"
-        className={`settings-select-btn ${
-          currentValue >= level ? "settings-select-btn-active" : ""
-        }`}
-        onClick={() => handleSettingChange(type, level)}
+        className={`settings-select-btn ${currentValue >= level ? "settings-select-btn-active" : ""
+          }`}
+        onClick={() => {
+          if (type == "sound") {
+            setSfxVolume((index + 1) / 10)
+          } else {
+            setMusicVolume((index + 1) / 10)
+          }
+          handleSettingChange(type, level);
+        }}
       ></button>
     ));
-  const navigate = useNavigate();
   const { setMusicVolume, setSfxVolume } = useSound()
   return (
     <div>
@@ -69,7 +72,7 @@ const Settings: React.FC = () => {
                       src={sound_off}
                       alt="Sound Off"
                       onClick={() => {
-                        setMusicVolume(0);
+                        setSfxVolume(0);
                         handleSettingChange("sound", -1);
                       }}
                     />
@@ -82,7 +85,7 @@ const Settings: React.FC = () => {
                       src={sound_on}
                       alt="Sound On"
                       onClick={() => {
-                        setMusicVolume(1.0)
+                        setSfxVolume(1.0)
                         handleSettingChange("sound", 9)
                       }}
                     />
@@ -96,7 +99,10 @@ const Settings: React.FC = () => {
                     <img
                       src={music_off}
                       alt="Music Off"
-                      onClick={() => handleSettingChange("music", -1)}
+                      onClick={() => {
+                        setMusicVolume(0)
+                        handleSettingChange("music", -1)
+                      }}
                     />
                     {renderLevelButtons(
                       "music",
@@ -106,30 +112,38 @@ const Settings: React.FC = () => {
                     <img
                       src={music_on}
                       alt="Music On"
-                      onClick={() => handleSettingChange("music", 9)}
+                      onClick={() => {
+                        setMusicVolume(1)
+                        handleSettingChange("music", 9)
+                      }}
                     />
                   </div>
                 </div>
 
                 {/* Difficulty Settings */}
-                {/* <div className="settings-difficulty">
+                <div className="settings-difficulty">
                   <h3 className="settings-title flex items-start">
                     Difficulty
                   </h3>
-                  <div className="flex space-x-2">
+                  <div className="flex p gap-2 w-full">
                     {levels.map((level) => (
                       <LightButton
                         text={level}
                         key={level}
+                        style={{
+                          backgroundPosition: "center",
+                          backgroundOrigin: "border-box",
+                          backgroundRepeat: "no-repeat",
+                          backgroundSize: "cover", // Ensure the background covers the button
+                          backgroundImage: `url(${difficultyLevel == level ? "/game-assets/images/lightbutton-active.svg" : "/game-assets/images/lightbutton.svg"})`,
+                        }}
                         onClick={() => setDifficultyLevel(level)}
-                        className={`text-[16px] w-[150px] h-[50px] flex items-center justify-center 
-                        bg-no-repeat bg-contain bg-center text-[#854d15] font-extralight transition-all ${
-                          difficultyLevel === level ? "text-[#854d15]" : ""
-                        }`}
+                        className={`text-[16px] cursor-pointer flex items-center border-solid border justify-center font-extralight transition-all ${difficultyLevel == level ? "text-[#EAD3B380]" : "text-[#854d15]"
+                          }`}
                       />
                     ))}
                   </div>
-                </div> */}
+                </div>
               </div>
             </div>
           </div>

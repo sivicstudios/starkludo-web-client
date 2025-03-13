@@ -35,8 +35,8 @@ const Board: React.FC<BoardProps> = ({
           <img
             src={close}
             alt=""
-            onClick={() => navigate("/thestart")}
-            className="absolute top-[8px] w-7 h-7 right-24 z-"
+            onClick={() => navigate(-1)}
+            className="absolute top-[8px] cursor-pointer w-7 h-7 right-24 z-"
           />
           <BoardSvg
             className={`max-w-[850px] max-h-[1000px] h-auto z-10 ${boardClassName}`}

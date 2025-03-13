@@ -67,7 +67,6 @@ const App = () => {
                       <GameLayout>
                         <Routes>
                           <Route path="/" element={<HomeScreen />} />
-                          {/* <Route path="/" element={<Settings />} /> */}
                           <Route path="/settings" element={<Settings />} />
                           <Route path="/countdownstart" element={<GameStartCountDown />} />
                           <Route path="/wegame" element={<Ludo />} />

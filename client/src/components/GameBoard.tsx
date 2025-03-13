@@ -6,6 +6,7 @@ import TreeSvg from "./TreeSvg";
 import LeafSvg from "./LeafSvg";
 import BoardSvg from "./svg/BoardSvg";
 import InnerBoardSvg from "./svg/InnerBoardSvg";
+import { useNavigate } from "react-router-dom";
 
 interface GameBoardProps {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ const GameBoard: React.FC<GameBoardProps> = ({
   button = true,
   buttonText = "START GAME", // Default text
 }) => {
+  const navigate = useNavigate();
   return (
     <div className="relative w-full h-screen flex justify-center items-center m-auto">
       {/* TreeSvg should cover the full screen */}
@@ -34,7 +36,8 @@ const GameBoard: React.FC<GameBoardProps> = ({
           <img
             src={close}
             alt="close"
-            className="absolute top-[8px] w-7 h-7 right-10 z-10"
+            onClick={() => navigate(-1)}
+            className="absolute cursor-pointer top-[8px] w-7 h-7 right-10 z-10"
           />
 
           {/* Main Board Content */}
