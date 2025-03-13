@@ -4,12 +4,12 @@ import PlayGameScreenComponent from "./PlayGameScreenComponent";
 const ToolboxScreen = () => {
   return (
     <PlayGameScreenComponent
-      playButtonText="TOOL BOX"
+      playButtonText="TOOLBOX"
       buttons={[
-        { text: "SELECT BOARD", path: "/BoardSelector" },
-        { text: "YOUR AVATAR", path: "/AVATARSELECTOR" },
+        { text: "SELECT BOARD", path: "/boardselection" },
+        { text: "YOUR AVATAR", path: "/avatarselection" },
         { text: "CHOOSE DICE", path: "/selectdice" },
-        { text: "CHOOSE PIECE", path: "/pieceSelector" },
+        { text: "CHOOSE PIECE", path: "/pieceselection" },
       ]}
     />
   );

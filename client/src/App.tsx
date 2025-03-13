@@ -31,7 +31,8 @@ import Next from "./components/Next";
 import { SoundProvider } from "./context/sound-context";
 import QuickMatchScreen from "./components/QuickMatchScreen";
 import GameStartCountDown from "./components/CountDownGameStart";
-import Settings from "./components/Settings";
+import SettingsScreen from "./components/SettingsScreen";
+import BoardSelector from "./components/BoardSelector";
 
 // const App = ({ sdk }: { sdk: SDK<SchemaType> }) => {
 const App = () => {
@@ -67,7 +68,7 @@ const App = () => {
                       <GameLayout>
                         <Routes>
                           <Route path="/" element={<HomeScreen />} />
-                          <Route path="/settings" element={<Settings />} />
+                          <Route path="/settings" element={<SettingsScreen />} />
                           <Route path="/countdownstart" element={<GameStartCountDown />} />
                           <Route path="/wegame" element={<Ludo />} />
                           <Route path="/quickmatch" element={<QuickMatchScreen />} />
@@ -84,6 +85,10 @@ const App = () => {
                           <Route
                             path="/pieceselection"
                             element={<GemSelector />}
+                          />
+                          <Route
+                            path="/boardselection"
+                            element={<BoardSelector />}
                           />
                           <Route path="/start" element={<StartGameScreen />} />
                           <Route path="/next" element={<Next />} />

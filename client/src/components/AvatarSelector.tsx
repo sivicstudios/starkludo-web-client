@@ -1,61 +1,9 @@
-// /* eslint-disable @typescript-eslint/no-explicit-any */
-// "use client"
-
-// import { useState } from 'react'
-// import { OptionSelector } from './OptionSelector'
-
-// const AVATARS = [
-//   { id: 'explorer', src: '/game-assets/images/avatar-1.png' },
-//   { id: 'professional', src: '/game-assets/images/avatar-2.png' },
-//   { id: 'casual', src: '/game-assets/images/avatar-3.png' },
-//   { id: 'cute', src: '/game-assets/images/avatar-4.png' },
-// ] as const
-
-// interface AvatarSelectorProps {
-//   onSelect?: (avatarId: string) => void
-//   onClose: any
-// }
-
-// export function AvatarSelector({ onSelect, onClose }: AvatarSelectorProps) {
-//   const [selected, setSelected] = useState<string>('')
-
-//   const handleSelect = (avatarId: string) => {
-//     setSelected(avatarId)
-//     onSelect?.(avatarId)
-//   }
-
-//   return (
-//     <OptionSelector onClose={onClose} title="Choose An Avatar To Play With">
-//       <div className="flex justify-center gap-8">
-//         {AVATARS.map((avatar) => (
-//           <button
-//             key={avatar.id}
-//             onClick={() => handleSelect(avatar.id)}
-//             className={`relative transition-transform ${selected === avatar.id
-//               ? 'ring-4 ring-[#8B4513] ring-opacity-50 rounded-lg'
-//               : 'hover:scale-110'
-//               }`}
-//           >
-//             <img
-//               src={avatar.src}
-//               alt={`${avatar.id} avatar`}
-//               width={100}
-//               height={100}
-//               className="rounded-lg"
-//             />
-//           </button>
-//         ))}
-//       </div>
-//     </OptionSelector>
-//   )
-// }
-import React from "react";
 import Board from "./Board";
 import LightButton from "./LightButton";
-import BrownButton from "./BrownButton";
 import divider from "../assets/images/divider.svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
+import { toast } from "react-toastify";
 
 const avatars = [
   { id: 1, src: "/game-assets/images/avatar-1.png" },
@@ -65,6 +13,14 @@ const avatars = [
 ];
 const AvatarSelector = () => {
   const [selectedId, setSelectedId] = useState<number | null>(1);
+  const [avatarType, setAvatarType] = useState<"city" | "neon" | "adventure" | "modern">("adventure");
+
+  useEffect(() => {
+    if (avatarType !== "adventure") {
+      toast.info("Coming soon!")
+    }
+  }, [avatarType]);
+
   return (
     <Board
       boardClassName="max-w-[850px] max-h-[550px] h-auto "
@@ -75,16 +31,72 @@ const AvatarSelector = () => {
         <h1 className="text-[#854d15] text-[24px] font-normal ">YOUR AVATAR</h1>
         <div className="flex gap-4 justify-center px-20 items-center">
           <div className=" flex flex-col gap-5">
-            <BrownButton text="Adventure" className=" " />
-            <LightButton text="City" />
-            <LightButton text="Neon" />
-            <LightButton text="Modern" />
+            <LightButton
+              text={"Adventure"}
+              style={{
+                backgroundPosition: "center",
+                backgroundOrigin: "border-box",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundImage: `url(${avatarType ==
+                  "adventure" ? "/game-assets/images/lightbutton-active.svg" : "/game-assets/images/lightbutton.svg"})`,
+              }}
+              onClick={() => setAvatarType("adventure")}
+              className={`text-[16px] cursor-pointer flex items-center border-solid border justify-center font-extralight transition-all ${avatarType ==
+                "adventure" ? "text-[#EAD3B380]" : "text-[#854d15]"
+                }`}
+            />
+            <LightButton
+              text={"City"}
+              style={{
+                backgroundPosition: "center",
+                backgroundOrigin: "border-box",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundImage: `url(${avatarType ==
+                  "city" ? "/game-assets/images/lightbutton-active.svg" : "/game-assets/images/lightbutton.svg"})`,
+              }}
+              onClick={() => setAvatarType("city")}
+              className={`text-[16px] cursor-pointer flex items-center border-solid border justify-center font-extralight transition-all ${avatarType ==
+                "city" ? "text-[#EAD3B380]" : "text-[#854d15]"
+                }`}
+            />
+            <LightButton
+              text={"Neon"}
+              style={{
+                backgroundPosition: "center",
+                backgroundOrigin: "border-box",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundImage: `url(${avatarType ==
+                  "neon" ? "/game-assets/images/lightbutton-active.svg" : "/game-assets/images/lightbutton.svg"})`,
+              }}
+              onClick={() => setAvatarType("neon")}
+              className={`text-[16px] cursor-pointer flex items-center border-solid border justify-center font-extralight transition-all ${avatarType ==
+                "neon" ? "text-[#EAD3B380]" : "text-[#854d15]"
+                }`}
+            />
+            <LightButton
+              text={"Modern"}
+              style={{
+                backgroundPosition: "center",
+                backgroundOrigin: "border-box",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundImage: `url(${avatarType ==
+                  "modern" ? "/game-assets/images/lightbutton-active.svg" : "/game-assets/images/lightbutton.svg"})`,
+              }}
+              onClick={() => setAvatarType("modern")}
+              className={`text-[16px] cursor-pointer flex items-center border-solid border justify-center font-extralight transition-all ${avatarType ==
+                "modern" ? "text-[#EAD3B380]" : "text-[#854d15]"
+                }`}
+            />
           </div>
           <div>
             <img src={divider} alt="" className="h-[300px] mt-6" />
           </div>
           <div className="flex-1 justify-center mt-10 ml-10 items-center m-auto">
-            <div className="grid grid-cols-2 gap-14 place-items-center">
+            <div className="grid grid-cols-2 gap-14 place-items-center mb-2">
               {avatars.map((avatar) => (
                 <Avatar
                   key={avatar.id}
@@ -94,7 +106,18 @@ const AvatarSelector = () => {
                 />
               ))}
             </div>
-            <LightButton text="Select Avatar" className="mt-10 m-auto" />
+            <LightButton
+              text="Select Avatar"
+              style={{
+                backgroundPosition: "center",
+                backgroundOrigin: "border-box",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover", // Ensure the background covers the button
+                backgroundImage: `url("/game-assets/images/lightbutton-active.svg")`,
+              }}
+              className={`text-[16px] cursor-pointer flex items-center border-solid border justify-center font-extralight transition-all text-white"
+                }`}
+            />
           </div>
         </div>
       </div>

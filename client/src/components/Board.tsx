@@ -32,12 +32,12 @@ const Board: React.FC<BoardProps> = ({
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <LeafSvg className="absolute top-[-8%] w-20 h-20 left-[40%] z-0" />
 
-          <img
+          {/* <img
             src={close}
             alt=""
             onClick={() => navigate(-1)}
-            className="absolute top-[8px] cursor-pointer w-7 h-7 right-24 z-"
-          />
+            className="absolute top-[8px] cursor-pointer w-7 h-7 right-20 z-[999]"
+          /> */}
           <BoardSvg
             className={`max-w-[850px] max-h-[1000px] h-auto z-10 ${boardClassName}`}
           />
