@@ -11,7 +11,7 @@ import { useSound } from "../../context/sound-context";
 
 export default function LudoBoard() {
   const { playSoundEffect } = useSound();
-  const [showCoordinates] = useState(false);
+  const [showCoordinates] = useState(true);
   const [diceState, setDiceState] = useState(1);
   const [tappedPiece, setTappedPiece] = useState<string>("");
   const [cells, setCells] = useState<ReactElement[] | undefined>()
@@ -30,6 +30,7 @@ export default function LudoBoard() {
         id={piece.id}
         className={`absolute w-4 h-4 rounded-full ${piece.color} transform cursor-pointer -translate-x-1/2 -translate-y-1/2 shadow-md transition-all animate-[flicker_1.5s_infinite] duration-300`}
         style={{
+          display: showCoordinates ? "none":"block",
           left: `${getPositionX(piece)}%`,
           top: `${getPositionY(piece)}%`,
         }}
@@ -40,6 +41,7 @@ export default function LudoBoard() {
         onClick={() => playSoundEffect('/game-assets/audio/seed_click_sound.wav')}
         key={piece.id}
         id={piece.id}
+          style={{ display: showCoordinates ? "none" : "block" }}
         className={`w-[13px] cursor-pointer animate-[flicker_1.5s_infinite] h-[13px] ${piece.color} shadow-md`}
       />
     );
