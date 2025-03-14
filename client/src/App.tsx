@@ -108,6 +108,7 @@ const App = () => {
                   toastStyle={{
                     backgroundImage: "url('/game-assets/images/lightbutton-active.svg')",
                     backgroundSize: "cover",
+                    backgroundColor: "transparent",
                     color: "white",
                   }}
                 closeButton={
