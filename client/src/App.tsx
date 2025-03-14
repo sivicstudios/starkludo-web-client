@@ -104,6 +104,12 @@ const App = () => {
               </GameProvider>
               <ToastContainer
                 position="bottom-right"
+                limit={1}
+                  toastStyle={{
+                    backgroundImage: "url('/game-assets/images/lightbutton-active.svg')",
+                    backgroundSize: "cover",
+                    color: "white",
+                  }}
                 closeButton={
                   <img src={toastBtn} className="w-4 h-4" alt="close-btn" />
                 }
