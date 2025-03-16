@@ -32,6 +32,7 @@ const ConnectWalletSignPost: React.FC<ConnectWalletSignPostProps> = ({
   const [username, setUsername] = useState<string>();
 
   useEffect(() => {
+    console.log("ADDRESS: ", address)
     if (!address) return;
     controller.username()?.then((n) => setUsername(n));
   }, [address, controller]);
@@ -65,16 +66,16 @@ const ConnectWalletSignPost: React.FC<ConnectWalletSignPostProps> = ({
             <ButtonBrownWood />
           </div>
           <div className="text-[#EAD3B3] uppercase absolute z-2 font-normal">
-            {address !== undefined ? (
+            {address == undefined ? (
               <p className="relative bottom-1">
                 {isWalletConnecting(controller.id)
                   ? "Connecting..."
                   : "Connect account"}
               </p>
             ) : (
-              <p className="relative bottom-1">
+              <button onClick={() => disconnect()} className="relative bottom-1">
                 {username ? username : "Connected"}
-              </p>
+              </button>
             )}
           </div>
         </button>

@@ -4,7 +4,6 @@ import { GameProvider } from "./context/game-context";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
-import { StarknetProvider } from "./starknet-provider";
 import { DiceProvider } from "./context/dice-context";
 import { ColorProvider } from "./context/color-context";
 import MobileResponsiveWarning from "./components/MobileResponsiveWarning";
@@ -60,7 +59,6 @@ const App = () => {
       ) : (
         <>
           <ModalProvider>
-            <StarknetProvider>
               <GameProvider>
                 <ColorProvider>
                   <DiceProvider>
@@ -115,7 +113,7 @@ const App = () => {
                   <img src={toastBtn} className="w-4 h-4" alt="close-btn" />
                 }
               />
-            </StarknetProvider>
+            
             <Modal />
           </ModalProvider>
         </>
