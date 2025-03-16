@@ -8,6 +8,8 @@ import { StarknetProvider } from "./starknet-provider";
 import { setupWorld } from "./dojo/typescript/contracts.gen";
 import { init, SchemaType } from "@dojoengine/sdk";
 import { schema } from "./dojo/typescript/models.gen";
+import apollo_client from "./apollo-client";
+import { ApolloProvider } from "@apollo/client";
 
 async function main() {
   const sdk = await init<SchemaType>(
@@ -29,11 +31,17 @@ async function main() {
   );
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <DojoSdkProvider sdk={sdk} dojoConfig={dojoConfig} clientFn={setupWorld}>
-        <StarknetProvider>
-          <App />
-        </StarknetProvider>
-      </DojoSdkProvider>
+      <ApolloProvider client={apollo_client}>
+        <DojoSdkProvider
+          sdk={sdk}
+          dojoConfig={dojoConfig}
+          clientFn={setupWorld}
+        >
+          <StarknetProvider>
+            <App />
+          </StarknetProvider>
+        </DojoSdkProvider>
+      </ApolloProvider>
     </StrictMode>
   );
 }

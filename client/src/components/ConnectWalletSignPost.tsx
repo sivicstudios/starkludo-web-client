@@ -57,7 +57,7 @@ const ConnectWalletSignPost: React.FC<ConnectWalletSignPostProps> = ({
     <div className={`${className} w-fit flex justify-center`}>
       <div className="relative bottom-[100px] right-36 flex justify-center">
         <img src={stick} className="absolute h-[224px]" />
-        <div
+        <button
           className={`bg-[url('/game-assets/images/sign-post-connect-wallet-wood.png')] cursor-pointer transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 top-10 relative bg-center items-center justify-center flex bg-cover bg-no-repeat min-w-[280px] min-h-[115px] w-fit h-fit`}
           onClick={() => connect(controller)}
         >
@@ -77,7 +77,7 @@ const ConnectWalletSignPost: React.FC<ConnectWalletSignPostProps> = ({
               </p>
             )}
           </div>
-        </div>
+        </button>
       </div>
     </div>
   );
