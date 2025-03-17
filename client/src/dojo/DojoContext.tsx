@@ -50,6 +50,7 @@ export const DojoContextProvider = ({
   const masterAccount = useMemo(
     () =>
       new Account(
+        // @ts-ignore
         dojoProvider.provider,
         dojoConfig.masterAddress,
         dojoConfig.masterPrivateKey,

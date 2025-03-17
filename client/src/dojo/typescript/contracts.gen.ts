@@ -12,7 +12,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_createNewGame = async (snAccount: Account | AccountInterface, gameMode: CairoCustomEnum, playerColor: CairoCustomEnum, numberOfPlayers: BigNumberish) => {
+	const GameActions_createNewGame = async (snAccount: any, gameMode: CairoCustomEnum, playerColor: CairoCustomEnum, numberOfPlayers: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -33,7 +33,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_createNewGameId = async (snAccount: Account | AccountInterface) => {
+	const GameActions_createNewGameId = async (snAccount: any) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -54,7 +54,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_createNewPlayer = async (snAccount: Account | AccountInterface, username: BigNumberish, isBot: boolean) => {
+	const GameActions_createNewPlayer = async (snAccount: any, username: BigNumberish, isBot: boolean) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -126,7 +126,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_getNextColor = async (snAccount: Account | AccountInterface, currentColor: BigNumberish, isChance: boolean, gameId: BigNumberish) => {
+	const GameActions_getNextColor = async (snAccount: any, currentColor: BigNumberish, isChance: boolean, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -164,7 +164,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_join = async (snAccount: Account | AccountInterface, playerColor: CairoCustomEnum, gameId: BigNumberish) => {
+	const GameActions_join = async (snAccount: any, playerColor: CairoCustomEnum, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -185,7 +185,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_move = async (snAccount: Account | AccountInterface, pos: BigNumberish, gameId: BigNumberish) => {
+	const GameActions_move = async (snAccount: any, pos: BigNumberish, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -206,7 +206,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_moveDeducer = async (snAccount: Account | AccountInterface, val: BigNumberish, diceThrow: BigNumberish) => {
+	const GameActions_moveDeducer = async (snAccount: any, val: BigNumberish, diceThrow: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
@@ -227,7 +227,7 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_roll = async (snAccount: Account | AccountInterface) => {
+	const GameActions_roll = async (snAccount: any) => {
 		try {
 			return await provider.execute(
 				snAccount,

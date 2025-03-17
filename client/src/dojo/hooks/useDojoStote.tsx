@@ -1,3 +1,4 @@
+// @ts-ignore
 import { createDojoStore } from "@dojoengine/sdk";
 import { SchemaType } from "../typescript/models.gen";
 

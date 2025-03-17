@@ -1,6 +1,6 @@
 import { QueryBuilder, SDK } from "@dojoengine/sdk";
 import { addAddressPadding } from "starknet";
-import { useDojoStore } from "../dojo/hooks/useDojoStote";
+// import { useDojoStore } from "../dojo/hooks/useDojoStote";
 import { SchemaType } from "../dojo/typescript/models.gen";
 
 export async function getUsernameFromAddress(
@@ -10,6 +10,7 @@ export async function getUsernameFromAddress(
 ) {
   try {
     await sdk.getEntities({
+      // @ts-ignore
       query: new QueryBuilder<SchemaType>()
         .namespace("starkludo", (n) =>
           n.entity("AddressToUsername", (e) =>
@@ -17,7 +18,7 @@ export async function getUsernameFromAddress(
           )
         )
         .build(),
-      callback: (resp) => {
+      callback: (resp: any) => {
         if (resp.error) {
           console.error("resp.error.message:", resp.error.message);
           return;

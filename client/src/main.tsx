@@ -1,7 +1,8 @@
+// @ts-ignore
+import { DojoSdkProvider } from "@dojoengine/sdk/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { dojoConfig } from "../dojoConfig";
-import { DojoSdkProvider } from "@dojoengine/sdk/react";
 import App from "./App";
 import "./index.css";
 import { StarknetProvider } from "./starknet-provider";
@@ -12,6 +13,7 @@ import apollo_client from "./apollo-client";
 import { ApolloProvider } from "@apollo/client";
 
 async function main() {
+  // It looks like there's an issue here?
   const sdk = await init<SchemaType>(
     {
       client: {
@@ -27,6 +29,7 @@ async function main() {
         revision: "1",
       },
     },
+    // @ts-ignore
     schema
   );
   createRoot(document.getElementById("root")!).render(

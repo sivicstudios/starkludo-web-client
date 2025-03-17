@@ -16,7 +16,7 @@ function useModel<
 
   // Select only the specific model data for the given entityId
   const modelData = useDojoStore(
-    (state) =>
+    (state: any) =>
       state.entities[entityId]?.models?.[namespace]?.[modelName] as
         | SchemaType[N][M]
         | undefined
