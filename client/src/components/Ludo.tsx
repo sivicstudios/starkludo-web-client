@@ -24,27 +24,27 @@ const Ludo = () => {
                                         PAUSE MENU
                                     </p>
                                     <img className="w-[80%] my-2 mb-10" src="/game-assets/images/squiggly-border.svg" alt="border" />
-                                    <p onClick={hideModal} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                    <p onClick={hideModal} className="transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
                                         RESUME GAME
                                     </p>
                                     <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
-                                    <p onClick={() => navigate("/help")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                    <p onClick={() => navigate("/help")} className="transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
                                         RULES & INSTRUCTIONS
                                     </p>
                                     <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
-                                    <p onClick={() => navigate("/toolbox")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                    <p onClick={() => navigate("/toolbox")} className="transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
                                         TOOLBOX
                                     </p>
                                     <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
-                                    <p onClick={() => navigate("/settings")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                    <p onClick={() => navigate("/settings")} className="transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
                                         SETTINGS
                                     </p>
                                     <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
-                                    <p onClick={() => navigate("/thestart")} className="text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                    <p onClick={() => navigate("/thestart")} className="transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 text-[#854d15] cursor-pointer mb-2 text-[16px] text-center whitespace-nowrap font-bold">
                                         EXIT TO MAIN MENU
                                     </p>
                                     <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
-                                    <a href='https://t.me/+hnjQooODZOA2M2Rk' target='_blank' className="text-[#854d15] cursor-pointer no-underline mb-2 text-[16px] text-center whitespace-nowrap font-bold">
+                                    <a href='https://t.me/+hnjQooODZOA2M2Rk' target='_blank' className="transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 text-[#854d15] cursor-pointer no-underline mb-2 text-[16px] text-center whitespace-nowrap font-bold">
                                         REPORT AN ISSUE
                                     </a>
                                     <img className="w-[60%] my-2" src="/game-assets/images/squiggly-border.svg" alt="border" />
