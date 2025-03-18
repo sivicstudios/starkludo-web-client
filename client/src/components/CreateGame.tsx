@@ -35,7 +35,7 @@ const CreateGame: React.FC<CreateGameProps> = () => {
         </p>
         <div style={{ display: !isProceed ? "none" : "flex" }} className="w-full flex-col gap-2 item-center flex justify-center">
           <BrownBoard text="zKhsoUicav" />
-          <img src={next} alt="" className="scale-x-[-1]" onClick={() => setIsProceed(false)} />
+          <img src={next} alt="" className="w-[80px] cursor-pointer mx-auto scale-x-[-1]" onClick={() => setIsProceed(false)} />
         </div>
         <div style={{ display: isProceed ? "none" : "flex" }} className="flex cursor-pointer space-x-1 justify-center pb-8 mb-6 items-center">
           <div onClick={() => {
