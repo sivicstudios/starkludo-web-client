@@ -1,5 +1,4 @@
-import React from "react";
-
+import React, { useState } from "react";
 import close from "../assets/images/close_icon.svg";
 import ButtonCard from "./Button";
 import TreeSvg from "./TreeSvg";
@@ -13,14 +12,19 @@ interface GameBoardProps {
   text?: string;
   button?: boolean;
   buttonText?: string; // New prop for dynamic button text
+  creatingGame?: boolean;
+  onButtonClick?: () => Promise<void>;
 }
 
 const CreateGameBoard: React.FC<GameBoardProps> = ({
   children,
   button = true,
   buttonText = "START GAME", // Default text
+  creatingGame,
+  onButtonClick,
 }) => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  
   return (
     <div className="relative w-full h-screen flex justify-center items-center m-auto">
       {/* TreeSvg should fully cover the screen */}
@@ -35,7 +39,9 @@ const CreateGameBoard: React.FC<GameBoardProps> = ({
           {/* Close Button */}
           <img
             src={close}
-            onClick={() => { navigate(-1) }}
+            onClick={() => {
+              navigate(-1);
+            }}
             alt="close"
             className="cursor-pointer absolute top-[8px] w-7 h-7 right-5 z-10"
           />
@@ -57,14 +63,19 @@ const CreateGameBoard: React.FC<GameBoardProps> = ({
               {/* Button */}
               {button ? (
                 <ButtonCard
-                  onClick={() => navigate('/countdownstart')}
+                  onClick={() => {
+                    onButtonClick ? onButtonClick() : {};
+                  }}
                   text={buttonText}
                   className="absolute top-[30px] right-[10px] left-[0px] w-[90px]"
+                  disabled={creatingGame}
                 />
-              ) : (<ButtonCard
-                text={buttonText}
-                className="absolute invisible top-[30px] right-[10px] left-[0px] w-[90px]"
-              />)}
+              ) : (
+                <ButtonCard
+                  text={buttonText}
+                  className="absolute invisible top-[30px] right-[10px] left-[0px] w-[90px]"
+                />
+              )}
             </div>
           </div>
         </div>

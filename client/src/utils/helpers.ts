@@ -32,3 +32,15 @@ export async function getUsernameFromAddress(
     console.error("Error querying entities:", error);
   }
 }
+
+export function getEmittedEventModel(data: any, index="0") {
+  return data?.eventMessageUpdated?.models[index]?.__typename?.split("_")[1];
+}
+
+export function getEmittedEventKeys(data: any) {
+  return data?.eventMessageUpdated?.keys;
+}
+
+export function getModelFromModelMapping(modelMapping: any) {
+  return modelMapping?.split("-")[1];
+}

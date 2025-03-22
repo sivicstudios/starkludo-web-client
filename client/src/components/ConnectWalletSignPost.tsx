@@ -2,7 +2,7 @@ import React from "react";
 import stick from "../assets/images/sign-post-stick-connect-wallet.png";
 import wood from "../assets/images/sign-post-connect-wallet-wood.png";
 import ButtonBrownWood from "./svg/ButtonBrownWood";
-
+import { useDojoSDK } from "@dojoengine/sdk/react";
 import {
   Connector,
   useAccount,
@@ -11,6 +11,11 @@ import {
 } from "@starknet-react/core";
 import { useCallback, useEffect, useState } from "react";
 import ControllerConnector from "@cartridge/connector/controller";
+import { useLazyQuery } from "@apollo/client";
+import { QUERY_USERNAME_FROM_ADDRESS } from "../utils/queries";
+import { toast } from "react-toastify";
+import { getEvents } from "@dojoengine/utils";
+import { useGameState } from "../context/game-context";
 
 interface ConnectWalletSignPostProps {
   className?: string;
@@ -21,19 +26,78 @@ const ConnectWalletSignPost: React.FC<ConnectWalletSignPostProps> = ({
   className,
   onClick,
 }) => {
-  const { connectAsync, connectors } = useConnect();
-  const { address } = useAccount();
-  const { disconnect } = useDisconnect();
+  const [username, setUsername] = useState<string>();
+  const [creatingPlayer, setCreatingPlayer] = useState(false);
   const [pendingConnectorId, setPendingConnectorId] = useState<
     string | undefined
   >(undefined);
 
+  const { connectAsync, connectors } = useConnect();
+  const { address, account } = useAccount();
+  const { disconnect } = useDisconnect();
+  const { client } = useDojoSDK();
+  const { setGameOptions } = useGameState();
+
+  const [queryUsernameFromAddress, { data: _ }] = useLazyQuery(
+    QUERY_USERNAME_FROM_ADDRESS
+  );
+
   const controller = connectors[0] as ControllerConnector;
-  const [username, setUsername] = useState<string>();
 
   useEffect(() => {
-    if (!address) return;
-    controller.username()?.then((n) => setUsername(n));
+    if (!address || !account ) return;
+
+    controller.username()?.then(async (username) => {
+      // Create username if not exist
+      const usernameFromAddressData = await queryUsernameFromAddress({
+        variables: { owner: address },
+      });
+
+      const usernameEdges: [] =
+        usernameFromAddressData?.data?.starludoPlayerModels?.edges ?? [];
+
+      if (usernameEdges.length == 0) {
+        // Create player
+        const isBot = false;
+        // Get username from connected Controller
+        const username = await controller.username();
+
+        if (!username) {
+          throw new Error("Failed to get username");
+        }
+
+        try {
+          setCreatingPlayer(true);
+          toast.info("Creating username...");
+          const { transaction_hash } = await client.GameActions.createNewPlayer(
+            account,
+            username,
+            isBot
+          );
+
+          getEvents(
+            await account.waitForTransaction(transaction_hash, {
+              retryInterval: 100,
+            })
+          );
+
+          const tx: any = await account.getTransactionReceipt(transaction_hash);
+
+          if (!tx.isSuccess()) {
+            toast.error("Failed to create username");
+          }
+
+          toast.info("Username created successfully");
+        } catch (e) {
+          console.error(e);
+        } finally {
+          setCreatingPlayer(false);
+        }
+      }
+
+      setUsername(username);
+      // setGameOptions({ playerUsername: username });
+    });
   }, [address, controller]);
 
   const connect = useCallback(
@@ -72,7 +136,10 @@ const ConnectWalletSignPost: React.FC<ConnectWalletSignPostProps> = ({
                   : "Connect account"}
               </p>
             ) : (
-              <button onClick={() => disconnect()} className="relative bottom-1 uppercase">
+              <button
+                onClick={() => disconnect()}
+                className="relative bottom-1 uppercase"
+              >
                 {username ? username : "Connected"}
               </button>
             )}

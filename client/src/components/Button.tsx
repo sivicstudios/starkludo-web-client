@@ -7,17 +7,20 @@ interface ButtonCardProps {
   text: string;
   onClick?: () => void;
   className?: string;
+  disabled?: boolean
 }
 
 const ButtonCard: React.FC<ButtonCardProps> = ({
   text,
   onClick,
   className,
+  disabled
 }) => {
   return (
     <button
-      className={`${className} transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 relative min-w-[280px] h-auto flex items-center justify-center m-auto`}
+      className={`${className} transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 relative min-w-[280px] h-auto flex items-center justify-center m-auto disabled:cursor-not-allowed`}
       onClick={onClick}
+      disabled={disabled}
     >
       {/* Background Image */}
       <div className="relative w-full">
