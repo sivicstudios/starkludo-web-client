@@ -149,23 +149,47 @@ export interface GameCreatedValue {
 // Type definition for `starludo::systems::game_actions::GameActions::GameStarted` struct
 export interface GameStarted {
 	game_id: BigNumberish;
-	time_stamp: BigNumberish;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `starludo::systems::game_actions::GameActions::GameStartedValue` struct
 export interface GameStartedValue {
-	time_stamp: BigNumberish;
+	timestamp: BigNumberish;
+}
+
+// Type definition for `starludo::systems::game_actions::GameActions::Moved` struct
+export interface Moved {
+	game_id: BigNumberish;
+	timestamp: BigNumberish;
+}
+
+// Type definition for `starludo::systems::game_actions::GameActions::MovedValue` struct
+export interface MovedValue {
+	timestamp: BigNumberish;
 }
 
 // Type definition for `starludo::systems::game_actions::GameActions::PlayerCreated` struct
 export interface PlayerCreated {
 	username: BigNumberish;
 	owner: string;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `starludo::systems::game_actions::GameActions::PlayerCreatedValue` struct
 export interface PlayerCreatedValue {
-	owner: string;
+	timestamp: BigNumberish;
+}
+
+// Type definition for `starludo::systems::game_actions::GameActions::PlayerJoined` struct
+export interface PlayerJoined {
+	game_id: BigNumberish;
+	username: BigNumberish;
+	timestamp: BigNumberish;
+}
+
+// Type definition for `starludo::systems::game_actions::GameActions::PlayerJoinedValue` struct
+export interface PlayerJoinedValue {
+	timestamp: BigNumberish;
 }
 
 // Type definition for `starludo::models::game::GameMode` enum
@@ -199,8 +223,12 @@ export interface SchemaType extends ISchemaType {
 		GameCreatedValue: GameCreatedValue,
 		GameStarted: GameStarted,
 		GameStartedValue: GameStartedValue,
+		Moved: Moved,
+		MovedValue: MovedValue,
 		PlayerCreated: PlayerCreated,
 		PlayerCreatedValue: PlayerCreatedValue,
+		PlayerJoined: PlayerJoined,
+		PlayerJoinedValue: PlayerJoinedValue,
 	},
 }
 export const schema: SchemaType = {
@@ -337,17 +365,33 @@ export const schema: SchemaType = {
 		},
 		GameStarted: {
 			game_id: 0,
-			time_stamp: 0,
+			timestamp: 0,
 		},
 		GameStartedValue: {
-			time_stamp: 0,
+			timestamp: 0,
+		},
+		Moved: {
+			game_id: 0,
+			timestamp: 0,
+		},
+		MovedValue: {
+			timestamp: 0,
 		},
 		PlayerCreated: {
 			username: 0,
 			owner: "",
+			timestamp: 0,
 		},
 		PlayerCreatedValue: {
-			owner: "",
+			timestamp: 0,
+		},
+		PlayerJoined: {
+			game_id: 0,
+			username: 0,
+			timestamp: 0,
+		},
+		PlayerJoinedValue: {
+			timestamp: 0,
 		},
 	},
 };
@@ -368,6 +412,10 @@ export enum ModelsMapping {
 	GameCreatedValue = 'starludo-GameCreatedValue',
 	GameStarted = 'starludo-GameStarted',
 	GameStartedValue = 'starludo-GameStartedValue',
+	Moved = 'starludo-Moved',
+	MovedValue = 'starludo-MovedValue',
 	PlayerCreated = 'starludo-PlayerCreated',
 	PlayerCreatedValue = 'starludo-PlayerCreatedValue',
+	PlayerJoined = 'starludo-PlayerJoined',
+	PlayerJoinedValue = 'starludo-PlayerJoinedValue',
 }

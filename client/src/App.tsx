@@ -26,7 +26,7 @@ import SelectDice from "./components/SelectDice";
 import Ludo from "./components/Ludo";
 import AvatarSelector from "./components/AvatarSelector";
 import GemSelector from "./components/GemSelector";
-import Next from "./components/Next";
+// import Next from "./components/Next";
 import { SoundProvider } from "./context/sound-context";
 import QuickMatchScreen from "./components/QuickMatchScreen";
 import GameStartCountDown from "./components/CountDownGameStart";
@@ -40,7 +40,7 @@ const App = () => {
 
   useEffect(() => {
     const trackScreenSize = () => {
-      setShowMobileResponsiveWarning(window.innerWidth < 845);
+      setShowMobileResponsiveWarning(window.innerWidth < 800);
     };
 
     trackScreenSize();
@@ -89,7 +89,7 @@ const App = () => {
                             element={<BoardSelector />}
                           />
                           <Route path="/start" element={<StartGameScreen />} />
-                          <Route path="/next" element={<Next />} />
+                          {/* <Route path="/next" element={<Next />} /> */}
                           <Route
                             path="/avatarselection"
                             element={<AvatarSelector />}

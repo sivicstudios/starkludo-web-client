@@ -12,12 +12,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_createNewGame = async (snAccount: any, gameMode: CairoCustomEnum, playerColor: CairoCustomEnum, numberOfPlayers: BigNumberish) => {
+	const GameActions_createNewGame = async (snAccount: Account | AccountInterface, gameMode: CairoCustomEnum, playerColor: CairoCustomEnum, numberOfPlayers: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_createNewGame_calldata(gameMode, playerColor, numberOfPlayers),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -33,12 +33,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_createNewGameId = async (snAccount: any) => {
+	const GameActions_createNewGameId = async (snAccount: Account | AccountInterface) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_createNewGameId_calldata(),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -54,12 +54,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_createNewPlayer = async (snAccount: any, username: BigNumberish, isBot: boolean) => {
+	const GameActions_createNewPlayer = async (snAccount: Account | AccountInterface, username: BigNumberish, isBot: boolean) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_createNewPlayer_calldata(username, isBot),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -77,7 +77,7 @@ export function setupWorld(provider: DojoProvider) {
 
 	const GameActions_getActiveColors = async (gameId: BigNumberish) => {
 		try {
-			return await provider.call("starkludo", build_GameActions_getActiveColors_calldata(gameId));
+			return await provider.call("starludo", build_GameActions_getActiveColors_calldata(gameId));
 		} catch (error) {
 			console.error(error);
 			throw error;
@@ -94,7 +94,7 @@ export function setupWorld(provider: DojoProvider) {
 
 	const GameActions_getAddressFromUsername = async (username: BigNumberish) => {
 		try {
-			return await provider.call("starkludo", build_GameActions_getAddressFromUsername_calldata(username));
+			return await provider.call("starludo", build_GameActions_getAddressFromUsername_calldata(username));
 		} catch (error) {
 			console.error(error);
 			throw error;
@@ -111,7 +111,7 @@ export function setupWorld(provider: DojoProvider) {
 
 	const GameActions_getCurrentGameId = async () => {
 		try {
-			return await provider.call("starkludo", build_GameActions_getCurrentGameId_calldata());
+			return await provider.call("starludo", build_GameActions_getCurrentGameId_calldata());
 		} catch (error) {
 			console.error(error);
 			throw error;
@@ -126,12 +126,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_getNextColor = async (snAccount: any, currentColor: BigNumberish, isChance: boolean, gameId: BigNumberish) => {
+	const GameActions_getNextColor = async (snAccount: Account | AccountInterface, currentColor: BigNumberish, isChance: boolean, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_getNextColor_calldata(currentColor, isChance, gameId),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -149,7 +149,7 @@ export function setupWorld(provider: DojoProvider) {
 
 	const GameActions_getUsernameFromAddress = async (address: string) => {
 		try {
-			return await provider.call("starkludo", build_GameActions_getUsernameFromAddress_calldata(address));
+			return await provider.call("starludo", build_GameActions_getUsernameFromAddress_calldata(address));
 		} catch (error) {
 			console.error(error);
 			throw error;
@@ -164,12 +164,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_join = async (snAccount: any, playerColor: CairoCustomEnum, gameId: BigNumberish) => {
+	const GameActions_join = async (snAccount: Account | AccountInterface, playerColor: CairoCustomEnum, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_join_calldata(playerColor, gameId),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -185,12 +185,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_move = async (snAccount: any, pos: BigNumberish, gameId: BigNumberish) => {
+	const GameActions_move = async (snAccount: Account | AccountInterface, pos: BigNumberish, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_move_calldata(pos, gameId),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -206,12 +206,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_moveDeducer = async (snAccount: any, val: BigNumberish, diceThrow: BigNumberish) => {
+	const GameActions_moveDeducer = async (snAccount: Account | AccountInterface, val: BigNumberish, diceThrow: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_moveDeducer_calldata(val, diceThrow),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
@@ -227,12 +227,12 @@ export function setupWorld(provider: DojoProvider) {
 		};
 	};
 
-	const GameActions_roll = async (snAccount: any) => {
+	const GameActions_roll = async (snAccount: Account | AccountInterface) => {
 		try {
 			return await provider.execute(
 				snAccount,
 				build_GameActions_roll_calldata(),
-				"starkludo",
+				"starludo",
 			);
 		} catch (error) {
 			console.error(error);
