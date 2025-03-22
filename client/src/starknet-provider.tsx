@@ -15,8 +15,6 @@ import {
 import { ENV_OPTIONS } from "./utils/constants";
 import { CONFIG } from "./config";
 
-console.log("i")
-
 // Initialize the connector
 const connector = new ControllerConnector({
   policies: CONFIG.POLICIES,

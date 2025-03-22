@@ -13,12 +13,16 @@ interface GameBoardProps {
   text?: string;
   button?: boolean;
   buttonText?: string; // New prop for dynamic button text
+  onButtonClick?: () => Promise<void>;
+  joiningGame?: boolean;
 }
 
 const GameBoard: React.FC<GameBoardProps> = ({
   children,
   button = true,
   buttonText = "START GAME", // Default text
+  onButtonClick,
+  joiningGame
 }) => {
   const navigate = useNavigate();
   return (
@@ -57,6 +61,10 @@ const GameBoard: React.FC<GameBoardProps> = ({
               {/* Button */}
               {button && (
                 <ButtonCard
+                  onClick={() => {
+                    onButtonClick ? onButtonClick() : {};
+                  }}
+                  disabled={joiningGame}
                   text={buttonText}
                   className="absolute top-[30px] right-[10px] left-[0px] w-[90px]"
                 />

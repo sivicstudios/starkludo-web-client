@@ -1,4 +1,5 @@
 import { LOCAL_KATANA, LOCAL_TORII } from "@dojoengine/core";
+import manifestSepolia from "../../manifests/manifest_sepolia.json";
 // @ts-ignore
 import { SessionPolicies } from "@cartridge/controller";
 import { ENV_OPTIONS } from "../utils/constants";
@@ -17,13 +18,10 @@ const TORII_MAINNET_URL = import.meta.env.VITE_TORII_MAINNET_URL;
 const RPC_SEPOLIA_URL = import.meta.env.VITE_RPC_SEPOLIA_URL;
 const RPC_MAINNET_URL = import.meta.env.VITE_RPC_MAINNET_URL;
 
-const STARLUDO_SEPOLIA_WORLD_ADDRESS = import.meta.env
-  .VITE_STARLUDO_SEPOLIA_WORLD_ADDRESS;
-const STARLUDO_MAINNET_WORLD_ADDRESS = import.meta.env
-  .VITE_STARLUDO_MAINNET_WORLD_ADDRESS;
+const STARLUDO_SEPOLIA_POLICIES_ADDRESS = manifestSepolia.contracts.find(
+  (contract) => contract.tag === "starludo-GameActions"
+)?.address;
 
-const STARLUDO_SEPOLIA_POLICIES_ADDRESS = import.meta.env
-  .VITE_STARLUDO_SEPOLIA_POLICIES_ADDRESS;
 const STARLUDO_MAINNET_POLICIES_ADDRESS = import.meta.env
   .VITE_STARLUDO_MAINNET_POLICIES_ADDRESS;
 
@@ -42,13 +40,6 @@ const RPC_URL =
     : ENV == ENV_OPTIONS.SEPOLIA
     ? RPC_SEPOLIA_URL
     : LOCAL_KATANA;
-
-const STARLUDO_WORLD_ADDRESS =
-  ENV == ENV_OPTIONS.MAINNET
-    ? STARLUDO_MAINNET_WORLD_ADDRESS
-    : ENV == ENV_OPTIONS.SEPOLIA
-    ? STARLUDO_SEPOLIA_WORLD_ADDRESS
-    : null;
 
 const STARLUDO_POLICIES_ADDRESS =
   ENV == ENV_OPTIONS.MAINNET
@@ -87,7 +78,12 @@ const POLICIES: SessionPolicies = {
           name: "roll",
           entrypoint: "roll",
           description: "Roll dice",
-        }
+        },
+        {
+          name: "create_new_player",
+          entrypoint: "create_new_player",
+          description: "Create new player",
+        },
       ],
     },
   },

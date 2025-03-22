@@ -11,6 +11,8 @@ export type OptionsProps = {
   hasThrownDice: boolean;
   winners: number[];
   selectedColor: string[];
+  gameId: string | null,
+  playerUsername: string | null
 };
 
 // Game State Type
@@ -42,7 +44,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     playerChance: 0,
     hasThrownDice: false,
     winners: [],
-    selectedColor: defaultColors
+    selectedColor: defaultColors,
+    gameId: null,
+    playerUsername: null,
   });
 
   // Update game data
