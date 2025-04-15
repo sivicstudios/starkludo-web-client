@@ -11,8 +11,8 @@ import { useSound } from "../context/sound-context";
 import LightButton from "./LightButton";
 
 const SettingsScreen: React.FC = () => {
-  const [soundLevel, setSoundLevel] = useState(5);
-  const [musicLevel, setMusicLevel] = useState(5);
+  const [soundLevel, setSoundLevel] = useState(2);
+  const [musicLevel, setMusicLevel] = useState(2);
 
   const [difficultyLevel, setDifficultyLevel] = useState("Beginner");
   const levels = ["Beginner", "Experienced", "Professional"];

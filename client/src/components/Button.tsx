@@ -18,7 +18,7 @@ const ButtonCard: React.FC<ButtonCardProps> = ({
 }) => {
   return (
     <button
-      className={`${className} transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 relative min-w-[280px] h-auto flex items-center justify-center m-auto disabled:cursor-not-allowed`}
+      className={`${className} transition-all duration-300 ease-in-out transform hover:scale-105 hover:brightness-110 relative min-w-[280px] h-fit flex items-center leading-none justify-center m-auto disabled:cursor-not-allowed`}
       onClick={onClick}
       disabled={disabled}
     >
